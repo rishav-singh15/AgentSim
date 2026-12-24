@@ -1,0 +1,17 @@
+# Seconds-long check that every arm runs end to end. Proves nothing about search quality.
+schema_version = 1
+
+[campaign]
+id = "smoke"
+purpose = "end-to-end check"
+kind = "upstream"
+arms = ["random", "swarm", "adaptive"]
+blocks = 1
+seed = 101
+cpu_ms_per_cell = 500
+
+[campaign.strata]
+A = ["S01", "S02", "S04", "S08", "S11"]
+B = ["S07", "S09", "S10", "S12", "S13"]
+C = ["S14", "S18", "S21", "S23"]
+D = ["S05", "S06", "S15", "S16"]

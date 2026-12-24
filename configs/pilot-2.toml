@@ -1,0 +1,25 @@
+# Second pilot, after one correction to the adaptive search: a choice between names can now
+# change to any other name, where it could only step to the next one in the list. Its own
+# seed, the budget planned for the study, and like the first pilot never part of an estimate.
+schema_version = 1
+
+[campaign]
+id = "pilot-2"
+purpose = "check the corrected mutation and the planned budget; not evidence"
+kind = "upstream"
+arms = ["random", "swarm", "adaptive"]
+blocks = 5
+seed = 7201
+cpu_ms_per_cell = 5000
+
+[campaign.strata]
+A = ["S01", "S02", "S04", "S08", "S11"]
+B = ["S07", "S09", "S10", "S12", "S13"]
+C = ["S14", "S18", "S21", "S23"]
+D = ["S05", "S06", "S15", "S16"]
+
+[analysis]
+seed = 7202
+primary_cpu_ms_per_cell = 1000
+fixed_count = 24
+wall_cut_s = 1.0

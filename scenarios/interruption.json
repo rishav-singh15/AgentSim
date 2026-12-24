@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "group": "interruption",
+  "scenarios": [
+    {
+      "id": "S00", "title": "The last chunk of a block and the interruption land together", "priority": "P0", "stratum": "diagnostic",
+      "basis": ["R", "S"], "profiles": ["B"], "evidence": "scripted order at one instant; a provider may produce either",
+      "expects": "Whichever comes first, no stale tail reaches the next reply.",
+      "rules": ["R3-clear", "R3-stage", "R3-yield", "R3-restart"],
+      "goal": ["x_staged", "interrupt_noticed", "clear_sent", "fresh_reply_rendered"],
+      "features": [],
+      "params": {
+        "order": {"kind": "choice", "values": ["audio_first", "interrupt_first"], "default": "audio_first", "tag": "timing"},
+        "final": {"kind": "choice", "values": [0, 1], "default": 1, "tag": "block"},
+        "preroll": {"kind": "choice", "values": [0, 1], "default": 0, "tag": "block"},
+        "pace_ms": {"kind": "choice", "values": [0, 50], "default": 0, "tag": "block"}
+      }
+    },
+    {
+      "id": "S01", "title": "Participant cuts in while a reply is playing", "priority": "P0", "stratum": "A",
+      "basis": ["M1", "R"], "profiles": ["B"], "evidence": "scripted recognition, modelled playback",
+      "expects": "The clear goes out promptly and no reply audio plays past the yield budget.",
+      "rules": ["R3-clear", "R3-stage", "R3-yield", "R3-restart"],
+      "goal": ["x_rendered", "interrupt_noticed", "clear_sent", "fresh_reply_rendered"],
+      "features": ["extra_speaker", "jitter", "extra_tool", "second_interruption", "disconnect", "pacing", "delayed_model", "extra_tail"],
+      "params": {
+        "cut_us": {"kind": "race", "low": 0, "high": 1000000, "marks": [1000, 20000, 100000], "default": 100000, "tag": "timing"},
+        "notice_us": {"kind": "range", "low": 0, "high": 300000, "step": 1000, "default": 40000, "tag": "timing"},
+        "platform": {"kind": "choice", "values": ["meet", "zoom", "teams"], "default": "meet", "tag": "profile"},
+        "speedup": {"kind": "choice", "values": [1, 2, 4], "default": 1, "tag": "block"}
+      }
+    },
+    {
+      "id": "S02", "title": "Participant is already talking when the reply becomes ready", "priority": "P0", "stratum": "A",
+      "basis": ["M1", "V1"], "profiles": ["B"], "evidence": "scripted recognition, modelled playback",
+      "expects": "A reply should not start under the participant. The bridge has no signal of its own to hold on.",
+      "rules": ["R3-hold", "R3-clear", "R3-stage", "R3-yield"],
+      "goal": ["speech_before_render", "interrupt_noticed", "clear_sent", "fresh_reply_rendered"],
+      "features": ["extra_speaker", "jitter", "extra_tool", "disconnect", "pacing", "delayed_model", "extra_tail"],
+      "params": {
+        "lead_us": {"kind": "race", "low": -100000, "high": 20000, "marks": [-100000, -20000, -1000, 0, 1000], "default": -20000, "tag": "timing"},
+        "notice_us": {"kind": "range", "low": 0, "high": 100000, "step": 1000, "default": 40000, "tag": "timing"},
+        "speedup": {"kind": "choice", "values": [1, 4, 8], "default": 4, "tag": "block"},
+        "chunk_ms": {"kind": "choice", "values": [40, 80, 240], "default": 80, "tag": "block"}
+      }
+    },
+    {
+      "id": "S03", "title": "Reply audio keeps arriving after the interruption", "priority": "P0", "stratum": "diagnostic",
+      "basis": ["S", "R"], "profiles": ["B"], "evidence": "challenge order: the provider's late audio is an assumption",
+      "expects": "Audio for the interrupted reply is not forwarded after the clear.",
+      "rules": ["R3-stage", "R3-restart", "R3-yield"],
+      "goal": ["interrupt_noticed", "clear_sent"],
+      "features": [],
+      "params": {
+        "late_count": {"kind": "choice", "values": [1, 2, 3, 4], "default": 2, "tag": "block"},
+        "late_first_us": {"kind": "range", "low": 0, "high": 120000, "step": 1000, "default": 10000, "tag": "timing"},
+        "late_samples": {"kind": "choice", "values": [480, 1440, 6000], "default": 480, "tag": "block"},
+        "platform": {"kind": "choice", "values": ["meet", "zoom", "teams"], "default": "meet", "tag": "profile"}
+      }
+    },
+    {
+      "id": "S04", "title": "Interruption right at the batching threshold", "priority": "P0", "stratum": "A",
+      "basis": ["R"], "profiles": ["B"], "evidence": "scripted recognition",
+      "expects": "No staged audio from the interrupted reply appears in the next one.",
+      "rules": ["R3-clear", "R3-stage", "R3-restart"],
+      "goal": ["x_staged", "interrupt_noticed", "clear_sent", "fresh_reply_rendered"],
+      "features": ["jitter", "extra_tool", "disconnect", "pacing", "extra_tail"],
+      "params": {
+        "threshold": {"kind": "choice", "values": [-1, 0, 1], "default": -1, "tag": "block"},
+        "gap_us": {"kind": "race", "low": 0, "high": 20000, "marks": [0, 1, 21, 1000, 10000], "default": 1000, "tag": "timing"},
+        "chunk_ms": {"kind": "choice", "values": [40, 80, 240], "default": 240, "tag": "block"}
+      }
+    },
+    {
+      "id": "S05", "title": "Two people interrupt at almost the same moment", "priority": "P1", "stratum": "D",
+      "basis": ["M6", "V1"], "profiles": ["B"], "evidence": "scripted recognition, modelled playback",
+      "expects": "The first intentional interruption governs, and the second does not produce a second reply.",
+      "rules": ["R3-clear", "R3-stage", "R3-yield", "R3-restart"],
+      "goal": ["x_rendered", "two_speakers", "interrupt_noticed", "clear_sent"],
+      "features": ["jitter", "extra_tool", "disconnect", "pacing", "delayed_model"],
+      "params": {
+        "cut_us": {"kind": "race", "low": 0, "high": 600000, "marks": [1000, 20000, 100000], "default": 100000, "tag": "timing"},
+        "overlap_us": {"kind": "race", "low": 0, "high": 50000, "marks": [0, 1, 1000, 10000, 20000], "default": 20000, "tag": "timing"},
+        "notice_us": {"kind": "range", "low": 0, "high": 200000, "step": 1000, "default": 40000, "tag": "timing"}
+      }
+    },
+    {
+      "id": "S06", "title": "Backchannel versus a deliberate cut-in of the same length", "priority": "P1", "stratum": "D",
+      "basis": ["V1", "M3"], "profiles": ["B"], "evidence": "intent is annotated, never inferred from audio",
+      "expects": "Deliberate cut-ins yield. Backchannels that the provider treats as speech are counted as false yields.",
+      "rules": ["R3-clear", "R3-stage", "R3-yield"],
+      "goal": ["x_rendered", "short_speech", "interrupt_noticed"],
+      "features": ["jitter", "extra_tool", "disconnect", "pacing"],
+      "params": {
+        "cut_us": {"kind": "race", "low": 0, "high": 600000, "marks": [1000, 20000, 100000], "default": 100000, "tag": "timing"},
+        "short_us": {"kind": "range", "low": 40000, "high": 250000, "step": 10000, "default": 120000, "tag": "timing"},
+        "intent": {"kind": "choice", "values": ["backchannel", "interrupt"], "default": "backchannel", "tag": "profile"},
+        "signalled": {"kind": "choice", "values": [0, 1], "default": 1, "tag": "profile"},
+        "notice_us": {"kind": "range", "low": 0, "high": 200000, "step": 1000, "default": 40000, "tag": "timing"}
+      }
+    },
+    {
+      "id": "S07", "title": "Interrupt, answer, interrupt again", "priority": "P0", "stratum": "B",
+      "basis": ["M7"], "profiles": ["B"], "evidence": "documented platform hold rule, modelled playback",
+      "expects": "The second reply plays, and a second interruption clears it.",
+      "rules": ["R3-clear", "R3-stage", "R3-yield", "R3-restart", "L3-recover"],
+      "goal": ["x_rendered", "interrupt_noticed", "clear_sent", "fresh_reply_rendered", "second_interrupt"],
+      "features": ["extra_speaker", "jitter", "extra_tool", "disconnect", "pacing", "delayed_model", "extra_tail"],
+      "params": {
+        "cut_us": {"kind": "race", "low": 0, "high": 600000, "marks": [1000, 20000, 100000], "default": 100000, "tag": "timing"},
+        "reply_lag_us": {"kind": "range", "low": 50000, "high": 800000, "step": 10000, "default": 200000, "tag": "timing"},
+        "second_us": {"kind": "race", "low": 0, "high": 400000, "marks": [1000, 20000, 100000], "default": 100000, "tag": "timing"},
+        "platform": {"kind": "choice", "values": ["meet", "zoom", "teams"], "default": "meet", "tag": "profile"}
+      }
+    },
+    {
+      "id": "S08", "title": "Block size and delta size around the threshold", "priority": "P0", "stratum": "A",
+      "basis": ["R"], "profiles": ["B"], "evidence": "configuration values the bridge accepts",
+      "expects": "Block count, tail and handling delay match the configured sizes.",
+      "rules": ["R3-clear", "R3-stage", "R3-restart"],
+      "goal": ["x_staged", "interrupt_noticed", "clear_sent"],
+      "features": ["jitter", "disconnect", "pacing", "delayed_model", "extra_tail"],
+      "params": {
+        "chunk_ms": {"kind": "choice", "values": [40, 80, 160, 240, 480, 1000, 2000], "default": 240, "tag": "block"},
+        "delta_samples": {"kind": "choice", "values": [120, 480, 1440, 6000], "default": 480, "tag": "block"},
+        "threshold": {"kind": "choice", "values": [-1, 0, 1], "default": 0, "tag": "block"},
+        "blocks": {"kind": "choice", "values": [1, 2], "default": 1, "tag": "block"},
+        "speedup": {"kind": "choice", "values": [1, 4, 8], "default": 4, "tag": "block"}
+      }
+    },
+    {
+      "id": "S11", "title": "The interruption waits behind queued audio", "priority": "P0", "stratum": "A",
+      "basis": ["S", "R"], "profiles": ["B"], "evidence": "configuration values the bridge accepts, scripted provider timing",
+      "expects": "Queued audio does not hold back the clear past the reaction budget.",
+      "rules": ["R3-clear", "R3-stage", "R3-yield", "R3-restart"],
+      "goal": ["x_rendered", "backlog", "interrupt_noticed", "clear_sent"],
+      "features": ["jitter", "extra_tool", "disconnect", "delayed_model", "extra_tail"],
+      "params": {
+        "pace_ms": {"kind": "choice", "values": [0, 10, 50, 200, 500], "default": 50, "tag": "block"},
+        "burst": {"kind": "choice", "values": [1, 2, 4, 8], "default": 4, "tag": "block"},
+        "speedup": {"kind": "choice", "values": [1, 2, 4, 8], "default": 4, "tag": "block"},
+        "chunk_ms": {"kind": "choice", "values": [40, 80, 240], "default": 240, "tag": "block"},
+        "cut_us": {"kind": "race", "low": 0, "high": 600000, "marks": [1000, 20000, 100000], "default": 100000, "tag": "timing"},
+        "notice_us": {"kind": "range", "low": 0, "high": 400000, "step": 1000, "default": 40000, "tag": "timing"}
+      }
+    },
+    {
+      "id": "S24", "title": "One reply, one speaker, and only the moment of speech moves", "priority": "P1", "stratum": "diagnostic",
+      "basis": ["R"], "profiles": ["B"], "evidence": "fixed grid of speech onsets; not a sample of real calls",
+      "expects": "The clear is sent promptly for every block size and pacing.",
+      "rules": ["R3-clear", "R3-yield"],
+      "goal": ["interrupt_noticed", "clear_sent"],
+      "features": [],
+      "params": {
+        "cut_us": {"kind": "range", "low": -100000, "high": 1200000, "step": 1000, "default": 400000, "tag": "timing"},
+        "notice_us": {"kind": "range", "low": 0, "high": 300000, "step": 1000, "default": 40000, "tag": "timing"},
+        "chunk_ms": {"kind": "choice", "values": [40, 240, 480], "default": 240, "tag": "block"},
+        "pace_ms": {"kind": "choice", "values": [0, 10, 50], "default": 0, "tag": "block"},
+        "delta_samples": {"kind": "choice", "values": [480, 6000], "default": 480, "tag": "block"},
+        "speedup": {"kind": "choice", "values": [1, 4], "default": 4, "tag": "block"}
+      }
+    }
+  ]
+}

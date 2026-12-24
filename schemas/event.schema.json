@@ -1,0 +1,951 @@
+{
+ "$id": "urn:agentsim:event:1",
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "additionalProperties": false,
+ "allOf": [
+  {
+   "if": {
+    "properties": {
+     "kind": {
+      "const": "bridge.consume"
+     }
+    }
+   },
+   "then": {
+    "properties": {
+     "payload": {
+      "required": [
+       "type",
+       "control_open",
+       "depth",
+       "staged"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "kind": {
+      "const": "buffer.append"
+     }
+    }
+   },
+   "then": {
+    "properties": {
+     "payload": {
+      "required": [
+       "buf",
+       "bytes",
+       "before",
+       "after"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "kind": {
+      "const": "buffer.drop"
+     }
+    }
+   },
+   "then": {
+    "properties": {
+     "payload": {
+      "required": [
+       "buf",
+       "bytes",
+       "before",
+       "after"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "kind": {
+      "const": "buffer.flush"
+     }
+    }
+   },
+   "then": {
+    "properties": {
+     "payload": {
+      "required": [
+       "buf",
+       "bytes",
+       "before",
+       "after"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "kind": {
+      "const": "buffer.remove"
+     }
+    }
+   },
+   "then": {
+    "properties": {
+     "payload": {
+      "required": [
+       "buf",
+       "bytes",
+       "before",
+       "after"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "kind": {
+      "const": "handler.exit"
+     }
+    }
+   },
+   "then": {
+    "properties": {
+     "payload": {
+      "required": [
+       "outcome",
+       "client_state",
+       "application_state",
+       "still_registered"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "kind": {
+      "const": "log"
+     }
+    }
+   },
+   "then": {
+    "properties": {
+     "payload": {
+      "required": [
+       "logger",
+       "level",
+       "template"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "kind": {
+      "const": "model.connect"
+     }
+    }
+   },
+   "then": {
+    "properties": {
+     "payload": {
+      "required": [
+       "attempt",
+       "outcome"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "kind": {
+      "const": "model.emit"
+     }
+    }
+   },
+   "then": {
+    "properties": {
+     "payload": {
+      "required": [
+       "type"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "kind": {
+      "const": "model.input"
+     }
+    }
+   },
+   "then": {
+    "properties": {
+     "payload": {
+      "required": [
+       "samples",
+       "content",
+       "utt"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "kind": {
+      "const": "model.lost"
+     }
+    }
+   },
+   "then": {
+    "properties": {
+     "payload": {
+      "required": [
+       "mode"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "kind": {
+      "const": "model.recognize"
+     }
+    }
+   },
+   "then": {
+    "properties": {
+     "payload": {
+      "required": [
+       "utt",
+       "mode"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "kind": {
+      "const": "pcm.receive"
+     }
+    }
+   },
+   "then": {
+    "properties": {
+     "payload": {
+      "required": [
+       "utt",
+       "speaker",
+       "samples",
+       "hz",
+       "format",
+       "unread"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "kind": {
+      "const": "peer.deliver"
+     }
+    }
+   },
+   "then": {
+    "properties": {
+     "payload": {
+      "required": [
+       "msg",
+       "command"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "kind": {
+      "const": "peer.lost"
+     }
+    }
+   },
+   "then": {
+    "properties": {
+     "payload": {
+      "required": [
+       "msg",
+       "reason"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "kind": {
+      "const": "peer.reject"
+     }
+    }
+   },
+   "then": {
+    "properties": {
+     "payload": {
+      "required": [
+       "msg",
+       "command",
+       "reason",
+       "samples"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "kind": {
+      "const": "queue.add"
+     }
+    }
+   },
+   "then": {
+    "properties": {
+     "payload": {
+      "required": [
+       "msg",
+       "samples",
+       "hz",
+       "start_ticks",
+       "end_ticks"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "kind": {
+      "const": "queue.clear"
+     }
+    }
+   },
+   "then": {
+    "properties": {
+     "payload": {
+      "required": [
+       "msg",
+       "reason",
+       "cut_ticks",
+       "msgs_dropped",
+       "samples_dropped"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "kind": {
+      "const": "registry"
+     }
+    }
+   },
+   "then": {
+    "properties": {
+     "payload": {
+      "required": [
+       "control",
+       "audio",
+       "session",
+       "contexts",
+       "staged",
+       "depth"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "kind": {
+      "const": "render.span"
+     }
+    }
+   },
+   "then": {
+    "properties": {
+     "payload": {
+      "required": [
+       "msg",
+       "samples",
+       "of",
+       "start_ticks",
+       "end_ticks",
+       "reason"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "kind": {
+      "const": "run.end"
+     }
+    }
+   },
+   "then": {
+    "properties": {
+     "payload": {
+      "required": [
+       "termination",
+       "unreleased",
+       "suppressed"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "kind": {
+      "const": "sdk.enqueue"
+     }
+    }
+   },
+   "then": {
+    "properties": {
+     "payload": {
+      "required": [
+       "type"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "kind": {
+      "const": "send.attempt"
+     }
+    }
+   },
+   "then": {
+    "properties": {
+     "payload": {
+      "required": [
+       "msg",
+       "command"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "kind": {
+      "const": "send.block"
+     }
+    }
+   },
+   "then": {
+    "properties": {
+     "payload": {
+      "required": [
+       "msg",
+       "delay_us"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "kind": {
+      "const": "send.error"
+     }
+    }
+   },
+   "then": {
+    "properties": {
+     "payload": {
+      "required": [
+       "msg",
+       "error"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "kind": {
+      "const": "send.return"
+     }
+    }
+   },
+   "then": {
+    "properties": {
+     "payload": {
+      "required": [
+       "msg"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "kind": {
+      "const": "socket.bind"
+     }
+    }
+   },
+   "then": {
+    "properties": {
+     "payload": {
+      "required": [
+       "result",
+       "holder_before"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "kind": {
+      "const": "socket.drop"
+     }
+    }
+   },
+   "then": {
+    "properties": {
+     "payload": {
+      "required": [
+       "code",
+       "in_flight",
+       "notice_us"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "kind": {
+      "const": "socket.text"
+     }
+    }
+   },
+   "then": {
+    "properties": {
+     "payload": {
+      "required": [
+       "command",
+       "unread"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "kind": {
+      "const": "speech.begin"
+     }
+    }
+   },
+   "then": {
+    "properties": {
+     "payload": {
+      "required": [
+       "utt",
+       "speaker",
+       "intent",
+       "turn"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "kind": {
+      "const": "task.cancel"
+     }
+    }
+   },
+   "then": {
+    "properties": {
+     "payload": {
+      "required": [
+       "role",
+       "waiting_on"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "kind": {
+      "const": "task.residual"
+     }
+    }
+   },
+   "then": {
+    "properties": {
+     "payload": {
+      "required": [
+       "role",
+       "waiting_on",
+       "session_closed"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "kind": {
+      "const": "timer.arm"
+     }
+    }
+   },
+   "then": {
+    "properties": {
+     "payload": {
+      "required": [
+       "until_us"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "kind": {
+      "const": "tool.begin"
+     }
+    }
+   },
+   "then": {
+    "properties": {
+     "payload": {
+      "required": [
+       "call",
+       "tool_decision"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "kind": {
+      "const": "tool.commit"
+     }
+    }
+   },
+   "then": {
+    "properties": {
+     "payload": {
+      "required": [
+       "call",
+       "tool_decision"
+      ]
+     }
+    }
+   }
+  }
+ ],
+ "description": "One line of ``events.jsonl``. Unknown optional identities are null.",
+ "properties": {
+  "bot": {
+   "anyOf": [
+    {
+     "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:\\-]{0,95}$",
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "title": "Bot"
+  },
+  "channel": {
+   "anyOf": [
+    {
+     "enum": [
+      "control",
+      "audio"
+     ],
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "title": "Channel"
+  },
+  "decision": {
+   "anyOf": [
+    {
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "title": "Decision"
+  },
+  "direction": {
+   "anyOf": [
+    {
+     "enum": [
+      "in",
+      "out"
+     ],
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "title": "Direction"
+  },
+  "epoch": {
+   "anyOf": [
+    {
+     "type": "integer"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "title": "Epoch"
+  },
+  "generation": {
+   "anyOf": [
+    {
+     "type": "integer"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "title": "Generation"
+  },
+  "i": {
+   "minimum": 1,
+   "title": "I",
+   "type": "integer"
+  },
+  "item": {
+   "anyOf": [
+    {
+     "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:\\-]{0,95}$",
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "title": "Item"
+  },
+  "kind": {
+   "enum": [
+    "speech.begin",
+    "speech.end",
+    "model.recognize",
+    "model.suppress",
+    "socket.open",
+    "socket.text",
+    "socket.accept",
+    "socket.close",
+    "socket.drop",
+    "socket.bind",
+    "socket.unbind",
+    "handler.exit",
+    "meeting.admit",
+    "meeting.leave",
+    "pcm.receive",
+    "pcm.lost",
+    "model.input",
+    "model.command",
+    "model.connect",
+    "model.close",
+    "model.lost",
+    "model.emit",
+    "sdk.enqueue",
+    "bridge.consume",
+    "buffer.append",
+    "buffer.remove",
+    "buffer.flush",
+    "buffer.drop",
+    "helper.call",
+    "helper.return",
+    "send.attempt",
+    "send.block",
+    "send.return",
+    "send.error",
+    "peer.deliver",
+    "peer.lost",
+    "peer.reject",
+    "queue.add",
+    "queue.clear",
+    "render.start",
+    "render.span",
+    "tool.begin",
+    "tool.commit",
+    "session.start",
+    "session.start_failed",
+    "session.exit",
+    "session.exit_begin",
+    "session.closed",
+    "task.spawn",
+    "task.done",
+    "task.cancel",
+    "timer.arm",
+    "timer.fire",
+    "fault.arm",
+    "log",
+    "mutant.active",
+    "task.residual",
+    "registry",
+    "rescue",
+    "run.end"
+   ],
+   "title": "Kind",
+   "type": "string"
+  },
+  "microstep": {
+   "minimum": 0,
+   "title": "Microstep",
+   "type": "integer"
+  },
+  "origin": {
+   "enum": [
+    "world",
+    "platform",
+    "peer",
+    "model",
+    "sdk",
+    "bridge",
+    "tool"
+   ],
+   "title": "Origin",
+   "type": "string"
+  },
+  "parents": {
+   "items": {
+    "type": "integer"
+   },
+   "title": "Parents",
+   "type": "array"
+  },
+  "payload": {
+   "additionalProperties": true,
+   "title": "Payload",
+   "type": "object"
+  },
+  "seq": {
+   "anyOf": [
+    {
+     "type": "integer"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "title": "Seq"
+  },
+  "t_us": {
+   "maximum": 60000000,
+   "minimum": 0,
+   "title": "T Us",
+   "type": "integer"
+  },
+  "task": {
+   "anyOf": [
+    {
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "title": "Task"
+  },
+  "v": {
+   "const": 1,
+   "title": "V",
+   "type": "integer"
+  }
+ },
+ "required": [
+  "v",
+  "i",
+  "t_us",
+  "microstep",
+  "kind",
+  "origin",
+  "bot",
+  "generation",
+  "channel",
+  "epoch",
+  "direction",
+  "seq",
+  "parents",
+  "task",
+  "item",
+  "decision",
+  "payload"
+ ],
+ "title": "EventRecord",
+ "type": "object"
+}

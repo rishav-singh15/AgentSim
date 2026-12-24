@@ -1,0 +1,50 @@
+{
+ "clean_twin": "There is none: every session that ends does this. The comparison is the repair.",
+ "cold_replays": {
+  "minimal": 3,
+  "original": 3
+ },
+ "conclusion": "adjudicated",
+ "doubts": "The wait was fixed in the SDK in 0.17.1; the bridge pins 0.2.11.",
+ "family": "pump-outlives-session",
+ "genome": {
+  "features": [
+   "jitter",
+   "pacing"
+  ],
+  "params": {
+   "cut_us": 309998,
+   "jit_seed": 6,
+   "jit_us": 10000,
+   "pace_ms": 10,
+   "stall_us": 0,
+   "who": "person"
+  },
+  "scenario": "S16",
+  "tie_seed": "85bb6a89e9de71b9c545bf8051a4f8ce",
+  "ties": []
+ },
+ "lane": "upstream",
+ "located": [
+  "app/realtime/pipeline.py:93",
+  "app/realtime/pipeline.py:142-154",
+  "app/realtime/pipeline.py:288"
+ ],
+ "origin": "random cases with development seeds, before any reported campaign",
+ "reduction": {
+  "minimal_events": 6,
+  "one_minimal": true,
+  "original_events": 115,
+  "removable_left": 0,
+  "stopped_early": false,
+  "tests": 8,
+  "unresolved_deletions": [],
+  "unresolved_tests": 0
+ },
+ "repair": "P3",
+ "repair_adds": [],
+ "repair_removes_it": true,
+ "reviewer": "One reviewer: the implementing agent. Not reviewed by MeetStream, and not independent of the harness.",
+ "schema_version": 1,
+ "signature": "L1-task@1|stranded-pump|last-channel-gone|pump|waiting-on-closed-queue|bridge|"
+}

@@ -1,0 +1,5 @@
+{"available_keys":["X.12","timer:1"],"domain_hash":"574a98c9600fafef","occurrence":0,"raw_draw":1480122799,"reason":"stream","selected_key":"timer:1","site":"tie"}
+{"available_keys":["X.24","timer:2"],"domain_hash":"2c0a2844baecd45e","occurrence":1,"raw_draw":378220731,"reason":"stream","selected_key":"timer:2","site":"tie"}
+{"available_keys":["X.36","timer:3"],"domain_hash":"08cf4a1115cb3581","occurrence":2,"raw_draw":237868710,"reason":"stream","selected_key":"X.36","site":"tie"}
+{"available_keys":["X.48","timer:4"],"domain_hash":"7353c1f7afecd3b0","occurrence":3,"raw_draw":3817367020,"reason":"stream","selected_key":"X.48","site":"tie"}
+{"available_keys":["finale:control","finale:audio"],"domain_hash":"2f1494680406569d","occurrence":4,"raw_draw":1968310467,"reason":"stream","selected_key":"finale:audio","site":"tie"}

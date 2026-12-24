@@ -1,0 +1,429 @@
+{
+ "bridge": {
+  "commit": "f6a2f9426764c1ea5308818ac59e9b9148362044",
+  "repository": "https://github.com/meetstream-ai/meetstream-agent"
+ },
+ "cases": [
+  {
+   "family": null,
+   "id": "agent-first",
+   "lane": "upstream",
+   "note": "The link takes 20 ms each way and the provider notices speech 40 ms after hearing it. Both are settings.",
+   "params": {
+    "chunk_ms": 240,
+    "cut_ms": 400,
+    "pace_ms": 0,
+    "platform": "meet"
+   },
+   "sha256": "334ace2f3f7d27ec20e67d93110effbba17bbc5f10df9a7772a2c21fb06f4459",
+   "shown_in": "pair",
+   "size": null,
+   "title": "Agent first",
+   "zip_bytes": 16895,
+   "zip_sha256": "787cf7a8a777ffb545575b505ea36db8751bada07734b680ac2892f19e709751"
+  },
+  {
+   "family": null,
+   "id": "participant-first",
+   "lane": "upstream",
+   "note": "The link takes 20 ms each way and the provider notices speech 40 ms after hearing it. Both are settings.",
+   "params": {
+    "chunk_ms": 240,
+    "cut_ms": -60,
+    "pace_ms": 0,
+    "platform": "meet"
+   },
+   "sha256": "30f3eb789cb393fb1606f57aa2e155a2ac0d08b44830baf3eb1cd4084cf95fe7",
+   "shown_in": "pair",
+   "size": null,
+   "title": "Participant first",
+   "zip_bytes": 13884,
+   "zip_sha256": "9f9e6733bfd9954565d50bfb783d10725eafe2202c7f371e4726159d1a1427e5"
+  },
+  {
+   "family": null,
+   "id": "cut-early",
+   "lane": "upstream",
+   "note": "",
+   "params": {
+    "chunk_ms": 240,
+    "cut_ms": 100,
+    "pace_ms": 0,
+    "platform": "meet"
+   },
+   "sha256": "b5c459b1daf470141127b69306c8530be7dd0bb910aa0e2fd857a33ca148c80e",
+   "shown_in": "grid",
+   "size": null,
+   "title": "Cut in after 100 ms",
+   "zip_bytes": 15858,
+   "zip_sha256": "dc7c90261023647418710a8eb8cf65812293035c602b81d94ed49696cc1d5047"
+  },
+  {
+   "family": null,
+   "id": "cut-late",
+   "lane": "upstream",
+   "note": "",
+   "params": {
+    "chunk_ms": 240,
+    "cut_ms": 700,
+    "pace_ms": 0,
+    "platform": "meet"
+   },
+   "sha256": "fc7d3ed651b25f61fd2ab50e1918466ea97918fd1e052147b28eeacf6636e4c6",
+   "shown_in": "grid",
+   "size": null,
+   "title": "Cut in after 700 ms",
+   "zip_bytes": 16911,
+   "zip_sha256": "16218ff294820ee61f13455eb8396797cd05de6916245885318600aa91b7b6ef"
+  },
+  {
+   "family": null,
+   "id": "blocks-40",
+   "lane": "upstream",
+   "note": "",
+   "params": {
+    "chunk_ms": 40,
+    "cut_ms": 400,
+    "pace_ms": 0,
+    "platform": "meet"
+   },
+   "sha256": "c00ccc275c5b8ddd223df42863d9b99c90e27267ec4673d09345bc742b322e7e",
+   "shown_in": "grid",
+   "size": null,
+   "title": "40 ms blocks",
+   "zip_bytes": 21124,
+   "zip_sha256": "cb430e4aec56a58a48e0cb936de4c4705419c352ffa316248a530128e1b934b2"
+  },
+  {
+   "family": null,
+   "id": "blocks-480",
+   "lane": "upstream",
+   "note": "",
+   "params": {
+    "chunk_ms": 480,
+    "cut_ms": 400,
+    "pace_ms": 0,
+    "platform": "meet"
+   },
+   "sha256": "05412fa9bfb9558df0d125e803ef316c4ae034a3079de7ba47474304c13f814a",
+   "shown_in": "grid",
+   "size": null,
+   "title": "480 ms blocks",
+   "zip_bytes": 16678,
+   "zip_sha256": "aaa9706b02afe223758c519e467f59615d947da89e902d8725d2cb42910c1bc5"
+  },
+  {
+   "family": null,
+   "id": "paced",
+   "lane": "upstream",
+   "note": "",
+   "params": {
+    "chunk_ms": 240,
+    "cut_ms": 400,
+    "pace_ms": 50,
+    "platform": "meet"
+   },
+   "sha256": "0869639517fac5afb72cd5130ac44bcfdbe7592cd4b3bcbc0a51c249ea450401",
+   "shown_in": "grid",
+   "size": null,
+   "title": "50 ms pause after each block",
+   "zip_bytes": 17276,
+   "zip_sha256": "2541561d12e3b0bcd42f457b7c319c31986b3d98016b9f84a89809835b03165e"
+  },
+  {
+   "family": null,
+   "id": "paced-blocks-40",
+   "lane": "upstream",
+   "note": "The notice of the interruption waits in the same queue as the audio. 800 ms of the old reply are ahead of it, and the bridge sends 40 ms of audio every 50 ms, so the clear goes out a second later.",
+   "params": {
+    "chunk_ms": 40,
+    "cut_ms": 400,
+    "pace_ms": 50,
+    "platform": "meet"
+   },
+   "sha256": "10c7f21562cd65b90ad3421d27fd11bf0bc18170143551bafe1a66c258b5fea8",
+   "shown_in": "grid",
+   "size": null,
+   "title": "40 ms blocks, 50 ms pause after each",
+   "zip_bytes": 23969,
+   "zip_sha256": "306bca43a50d39afd25ed3199f638bd3c1992e8dec5c29eee6746ecd29994a98"
+  },
+  {
+   "family": null,
+   "id": "zoom",
+   "lane": "upstream",
+   "note": "After the clear nothing more is heard. By MeetStream's documentation, Zoom then holds all audio back until it gets the command `resume_audio`, and the bridge never sends that. Not checked on a real platform.",
+   "params": {
+    "chunk_ms": 240,
+    "cut_ms": 400,
+    "pace_ms": 0,
+    "platform": "zoom"
+   },
+   "sha256": "88e1f8a92fbee0866a4f91b24787b2b359454c4bb64d36d6e07148f336b251c3",
+   "shown_in": "grid",
+   "size": null,
+   "title": "Zoom rules",
+   "zip_bytes": 16746,
+   "zip_sha256": "d1036bfb898ccccf47805ba88f00a98fd20c5ea0a4a5cc60d8ae0d6078a6f948"
+  },
+  {
+   "family": null,
+   "id": "planted-fault",
+   "lane": "mutant:M04",
+   "note": "The planted fault M04 sends the last block of the old reply once more, right after the clear. The same stimulus on the unmodified bridge is the recording 'Agent first'.",
+   "params": {
+    "chunk_ms": 240,
+    "cut_ms": 400,
+    "pace_ms": 0,
+    "platform": "meet"
+   },
+   "sha256": "5ab5404281dfe2d5f6e0b39d079c6ae46a64fb1dd74aa5486123bf2b528230bf",
+   "shown_in": "fault",
+   "size": null,
+   "title": "A cleared block is sent again",
+   "zip_bytes": 17637,
+   "zip_sha256": "aa7740f400a581c36c5eaeb1cdfad1868c68517a47fa90a643a4d70c3c8af658"
+  },
+  {
+   "family": "closed-session-not-recognised",
+   "id": "closed-session-not-recognised-original",
+   "lane": "upstream",
+   "note": "",
+   "params": {
+    "chunk_ms": 240,
+    "pace_ms": 50,
+    "platform": "meet"
+   },
+   "sha256": "4b8d8162b130581a58a4d682071e3f5ad80b1aeb9a7edc6bb3b4ded32f43cd60",
+   "shown_in": "findings",
+   "size": "original",
+   "title": "Some provider hang-ups leave the agent deaf for the rest of the call",
+   "zip_bytes": 15148,
+   "zip_sha256": "b7e60865354d2b47a84ce281caa61015b496be73bc0bcc8c82271bc54eada5b0"
+  },
+  {
+   "family": "closed-session-not-recognised",
+   "id": "closed-session-not-recognised-minimal",
+   "lane": "upstream",
+   "note": "",
+   "params": {
+    "chunk_ms": 240,
+    "pace_ms": 0,
+    "platform": "meet"
+   },
+   "sha256": "2dde1f9d62423e011322d9330cd4c485c1c1bccdfc9b6abd74f2012df1f90679",
+   "shown_in": "findings",
+   "size": "minimal",
+   "title": "Some provider hang-ups leave the agent deaf for the rest of the call",
+   "zip_bytes": 7380,
+   "zip_sha256": "8b32e8bf498127d677371079a1f2d72ea9d85cb458a2f67d716c56491d99e964"
+  },
+  {
+   "family": "failed-start-locks-channel",
+   "id": "failed-start-locks-channel-original",
+   "lane": "upstream",
+   "note": "",
+   "params": {
+    "chunk_ms": 240,
+    "pace_ms": 0,
+    "platform": "meet"
+   },
+   "sha256": "8237fa590283a3087acedc05728462e16288d7b004bd6e9ecd6ee68e4db2142e",
+   "shown_in": "findings",
+   "size": "original",
+   "title": "One failed session start locks the bot out of that channel",
+   "zip_bytes": 11091,
+   "zip_sha256": "b7212da391b11a91234bc7fb0c3bebda063e23d9ed9123033515a63aa7899a56"
+  },
+  {
+   "family": "failed-start-locks-channel",
+   "id": "failed-start-locks-channel-minimal",
+   "lane": "upstream",
+   "note": "",
+   "params": {
+    "chunk_ms": 240,
+    "pace_ms": 0,
+    "platform": "meet"
+   },
+   "sha256": "76de8098f002c6df82703f5f4e178352989aa7e00b0534103115a5a06c59a6ec",
+   "shown_in": "findings",
+   "size": "minimal",
+   "title": "One failed session start locks the bot out of that channel",
+   "zip_bytes": 6569,
+   "zip_sha256": "255fcccbe85f2dbeba389522484ba2af712af7a48083edbc1b5246ca559d4652"
+  },
+  {
+   "family": "tool-gap-mutes-agent",
+   "id": "tool-gap-mutes-agent-original",
+   "lane": "upstream",
+   "note": "",
+   "params": {
+    "chunk_ms": 40,
+    "pace_ms": 0,
+    "platform": "meet"
+   },
+   "sha256": "adcae7ddc931c703a65e065a02d5104ae5f264c42dca3a113b931b88afecc994",
+   "shown_in": "findings",
+   "size": "original",
+   "title": "A tool call that ends during a control disconnect mutes the agent",
+   "zip_bytes": 12186,
+   "zip_sha256": "ad535ff7a11bebe9a65d451b28789dbe72f03490f55f472d778c52fca5872b43"
+  },
+  {
+   "family": "tool-gap-mutes-agent",
+   "id": "tool-gap-mutes-agent-minimal",
+   "lane": "upstream",
+   "note": "",
+   "params": {
+    "chunk_ms": 240,
+    "pace_ms": 0,
+    "platform": "meet"
+   },
+   "sha256": "e84a09f0f524e0448d79ca9d245c7da9502cb1a5e5ffb7d3f196fab309df0e97",
+   "shown_in": "findings",
+   "size": "minimal",
+   "title": "A tool call that ends during a control disconnect mutes the agent",
+   "zip_bytes": 8269,
+   "zip_sha256": "f16bcd31badd61aed6e33c18eaaa1393714dff9cef5962d2bb17d448b2e30dec"
+  },
+  {
+   "family": "staged-audio-survives-gap",
+   "id": "staged-audio-survives-gap-original",
+   "lane": "upstream",
+   "note": "",
+   "params": {
+    "chunk_ms": 240,
+    "pace_ms": 200,
+    "platform": "meet"
+   },
+   "sha256": "4339d10e2ce41a01c315419ec7b9be5563c16baf9fe003dafcdde0ae26c77698",
+   "shown_in": "findings",
+   "size": "original",
+   "title": "Audio staged before a control disconnect is spoken into the next reply",
+   "zip_bytes": 13952,
+   "zip_sha256": "1a194a6fee0b89eb05c5be201e634980426b945856ea504e170aee742924469e"
+  },
+  {
+   "family": "staged-audio-survives-gap",
+   "id": "staged-audio-survives-gap-minimal",
+   "lane": "upstream",
+   "note": "",
+   "params": {
+    "chunk_ms": 240,
+    "pace_ms": 0,
+    "platform": "meet"
+   },
+   "sha256": "45b78f7e4af17caa423887db976eaf8fd8099f37b747f92f4c70f6bea1e7a1ec",
+   "shown_in": "findings",
+   "size": "minimal",
+   "title": "Audio staged before a control disconnect is spoken into the next reply",
+   "zip_bytes": 8976,
+   "zip_sha256": "5f19085838cc3ee30d9313eafe11de05427caaccf4f8ffbd692b13d058f19b20"
+  },
+  {
+   "family": "old-pump-speaks-after-close",
+   "id": "old-pump-speaks-after-close-original",
+   "lane": "upstream",
+   "note": "",
+   "params": {
+    "chunk_ms": 40,
+    "pace_ms": 200,
+    "platform": "meet"
+   },
+   "sha256": "b8ecb9f3e76edccd2aa1c93684a2c1479e6bc572dd261f69b5677e91317a7b2f",
+   "shown_in": "findings",
+   "size": "original",
+   "title": "The pump of a closed session keeps sending its queued audio",
+   "zip_bytes": 15765,
+   "zip_sha256": "6333e69ed7bb6b146f7734acf9de0125e22d3b4f8d0ee8cf9fa5894cbc99269f"
+  },
+  {
+   "family": "old-pump-speaks-after-close",
+   "id": "old-pump-speaks-after-close-minimal",
+   "lane": "upstream",
+   "note": "",
+   "params": {
+    "chunk_ms": 40,
+    "pace_ms": 200,
+    "platform": "meet"
+   },
+   "sha256": "83033fa71914a7ba092ac91b8948f2adea779a6b42675690142bad8fe2a52949",
+   "shown_in": "findings",
+   "size": "minimal",
+   "title": "The pump of a closed session keeps sending its queued audio",
+   "zip_bytes": 8307,
+   "zip_sha256": "4cec6bb45064beb0fac6b5514ea115dde811c33cb220c9193677550267a7489e"
+  },
+  {
+   "family": "next-session-inherits-audio",
+   "id": "next-session-inherits-audio-original",
+   "lane": "upstream",
+   "note": "",
+   "params": {
+    "chunk_ms": 240,
+    "pace_ms": 50,
+    "platform": "meet"
+   },
+   "sha256": "c087f80e8674042a365ff4430807109c54d16bfa994d91902afd1ff685f93eb0",
+   "shown_in": "findings",
+   "size": "original",
+   "title": "Audio staged while a session is closing is sent by the next one",
+   "zip_bytes": 15356,
+   "zip_sha256": "02657208cec29090e6c7c12a771567d39f3c2bea5915f396d129ce861201faf1"
+  },
+  {
+   "family": "next-session-inherits-audio",
+   "id": "next-session-inherits-audio-minimal",
+   "lane": "upstream",
+   "note": "",
+   "params": {
+    "chunk_ms": 240,
+    "pace_ms": 50,
+    "platform": "meet"
+   },
+   "sha256": "1b36319de642d5e51e29ed3e5f3f3903daef7929963f7b1b1979cf053c54228b",
+   "shown_in": "findings",
+   "size": "minimal",
+   "title": "Audio staged while a session is closing is sent by the next one",
+   "zip_bytes": 9208,
+   "zip_sha256": "a3b9b6cd732082dc0bb8939014c21ab24eb127401f9cb37b1d2387f32eaf50fe"
+  },
+  {
+   "family": "pump-outlives-session",
+   "id": "pump-outlives-session-original",
+   "lane": "upstream",
+   "note": "",
+   "params": {
+    "chunk_ms": 240,
+    "pace_ms": 10,
+    "platform": "meet"
+   },
+   "sha256": "848713f5aa20e98af82b71fbf12cc465d10086526e7a204ebdccf1228ca2afb3",
+   "shown_in": "findings",
+   "size": "original",
+   "title": "Every ended session leaves its event pump waiting forever",
+   "zip_bytes": 17059,
+   "zip_sha256": "2e199a4196ba231602107e3355ea654d4b33d587fdb6b0867aafb5b8a423da65"
+  },
+  {
+   "family": "pump-outlives-session",
+   "id": "pump-outlives-session-minimal",
+   "lane": "upstream",
+   "note": "",
+   "params": {
+    "chunk_ms": 240,
+    "pace_ms": 0,
+    "platform": "meet"
+   },
+   "sha256": "d48ebfb14c564afbb356e61b5ea5bdd1dfd338c97ed4663d4bae6e570c6fdbae",
+   "shown_in": "findings",
+   "size": "minimal",
+   "title": "Every ended session leaves its event pump waiting forever",
+   "zip_bytes": 6494,
+   "zip_sha256": "3e4d2e41994719bdda239459bae064a6c2649c7879c5097b225070c198fc0e17"
+  }
+ ],
+ "schema_version": 1,
+ "sdk": "openai-agents v0.2.11",
+ "study_sha256": "5351c8e99081aa650bd42cce24d51be7b9bb2985b3ec6f9114e669e5d03cf6c7"
+}

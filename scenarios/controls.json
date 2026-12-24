@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "group": "controls",
+  "scenarios": [
+    {
+      "id": "C01", "title": "One reply, nobody interrupts", "priority": "P0", "stratum": "control",
+      "basis": ["design"], "profiles": ["B"], "evidence": "healthy control",
+      "expects": "Every sample is played once.", "rules": ["R3-stage", "L1-context", "L2-registry", "L3-recover"], "goal": [], "features": [], "params": {}
+    },
+    {
+      "id": "C02", "title": "Speech before any reply exists", "priority": "P0", "stratum": "control",
+      "basis": ["design"], "profiles": ["B"], "evidence": "healthy control",
+      "expects": "No interruption event reaches the bridge.", "rules": ["R3-clear", "R3-yield", "L3-recover"], "goal": [], "features": [], "params": {}
+    },
+    {
+      "id": "C03", "title": "A silent call", "priority": "P0", "stratum": "control",
+      "basis": ["design"], "profiles": ["B"], "evidence": "healthy control",
+      "expects": "Nothing is sent except acknowledgements.", "rules": ["L1-context", "L2-registry"], "goal": [], "features": [], "params": {}
+    },
+    {
+      "id": "C04", "title": "A reply shorter than one block", "priority": "P0", "stratum": "control",
+      "basis": ["design"], "profiles": ["B"], "evidence": "healthy control",
+      "expects": "The tail is sent once at the end of the reply.", "rules": ["R3-stage", "L3-recover"], "goal": [], "features": [],
+      "params": {"x_samples": {"kind": "choice", "values": [1, 479, 480, 2400, 5759], "default": 2400, "tag": "block"}}
+    },
+    {
+      "id": "C05", "title": "Only the audio channel connects", "priority": "P1", "stratum": "control",
+      "basis": ["design"], "profiles": ["B"], "evidence": "healthy control",
+      "expects": "No audio can leave, and nothing claims it did.", "rules": ["R3-clear", "L1-context"], "goal": [], "features": [], "params": {}
+    },
+    {
+      "id": "C06", "title": "Nobody else is in the call", "priority": "P1", "stratum": "control",
+      "basis": ["design"], "profiles": ["B"], "evidence": "healthy control",
+      "expects": "Two replies play back to back.", "rules": ["R3-stage", "L3-recover"], "goal": [], "features": [], "params": {}
+    },
+    {
+      "id": "C07", "title": "Control reconnects between replies", "priority": "P0", "stratum": "control",
+      "basis": ["design", "M7"], "profiles": ["B"], "evidence": "healthy control",
+      "expects": "The next reply is heard in full.", "rules": ["R3-stage", "R3-restart", "L3-recover", "L2-registry"], "goal": [], "features": [], "params": {}
+    }
+  ]
+}

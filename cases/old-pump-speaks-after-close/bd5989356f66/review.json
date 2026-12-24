@@ -1,0 +1,60 @@
+{
+ "clean_twin": {
+  "changed": {},
+  "family_still_seen": false,
+  "means": "the provider does not hang up",
+  "removed": [
+   "lost"
+  ]
+ },
+ "cold_replays": {
+  "minimal": 3,
+  "original": 3
+ },
+ "conclusion": "adjudicated",
+ "doubts": "Needs events waiting in the queue: optional pacing, or a slow control socket.",
+ "family": "old-pump-speaks-after-close",
+ "genome": {
+  "features": [
+   "extra_speaker",
+   "extra_tail",
+   "pacing"
+  ],
+  "params": {
+   "chunk_ms": 40,
+   "close_us": 1000,
+   "delta_samples": 6000,
+   "es_at_us": 311000,
+   "es_dur_us": 120000,
+   "fail_us": 578000,
+   "failure": "lost_ok",
+   "pace_ms": 200,
+   "tail_samples": 479
+  },
+  "scenario": "S21",
+  "tie_seed": "a14f04f0c3dbb2e9980f78b5665ecae9",
+  "ties": []
+ },
+ "lane": "upstream",
+ "located": [
+  "app/realtime/pipeline.py:142-154",
+  "app/realtime/pipeline.py:284-336"
+ ],
+ "origin": "random cases with development seeds, before any reported campaign",
+ "reduction": {
+  "minimal_events": 9,
+  "one_minimal": true,
+  "original_events": 92,
+  "removable_left": 2,
+  "stopped_early": false,
+  "tests": 72,
+  "unresolved_deletions": [],
+  "unresolved_tests": 0
+ },
+ "repair": "P3",
+ "repair_adds": [],
+ "repair_removes_it": true,
+ "reviewer": "One reviewer: the implementing agent. Not reviewed by MeetStream, and not independent of the harness.",
+ "schema_version": 1,
+ "signature": "L2-stale-send@1|sent-after-close|old-pump-still-sending|pump|sending|bridge|"
+}

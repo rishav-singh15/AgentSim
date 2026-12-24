@@ -1,0 +1,24 @@
+{"case_id": "527fcaaa2390dbdeec86f6d7", "events": 42, "step": 1, "what": "removed turns and faults"}
+{"case_id": "0760d336257be07b1f2dc080", "events": 41, "step": 2, "what": "removed turns and faults"}
+{"case_id": "36ab308e51966d55ea167143", "events": 38, "step": 3, "what": "removed parts of a turn"}
+{"case_id": "d012f7c101fcda7847710be2", "events": 37, "step": 4, "what": "removed parts of a turn"}
+{"case_id": "790625e74aa1c58bc98f5f60", "events": 22, "step": 5, "what": "removed single events"}
+{"case_id": "5128ff3259d4d38c587e124d", "events": 15, "step": 6, "what": "removed single events"}
+{"case_id": "efecb5a227201d0779be1d94", "events": 13, "step": 7, "what": "removed single events"}
+{"case_id": "a34bfefe2fb3c7296534e890", "events": 11, "step": 8, "what": "removed single events"}
+{"case_id": "e37059c155529784eda1c0ed", "events": 10, "step": 9, "what": "removed single events"}
+{"case_id": "f54199d95cf24bd94a2574a8", "events": 9, "step": 10, "what": "removed single events"}
+{"case_id": "00f5f76b83b5c508e44fc3c4", "events": 9, "step": 11, "what": "first legal order at every tie"}
+{"case_id": "22ce058da656163c1c641ee8", "events": 9, "step": 12, "what": "smaller start in open.a1"}
+{"case_id": "bd2801d2719c5df0a2e3d984", "events": 9, "step": 13, "what": "smaller start in admit"}
+{"case_id": "c6ea867e7eada7d67bb94160", "events": 9, "step": 14, "what": "smaller wait in X.0"}
+{"case_id": "803bdabe23d051ce1c09c6f2", "events": 9, "step": 15, "what": "smaller wait in lost"}
+{"case_id": "f15963df7f79a04aeb97daac", "events": 9, "step": 16, "what": "smaller wait in u1.begin"}
+{"case_id": "380cfac7b7c31a1db0636b14", "events": 9, "step": 17, "what": "smaller wait in u1.2"}
+{"case_id": "3c0f7b4fb3e687d501a0f781", "events": 9, "step": 18, "what": "smaller samples in u1.2"}
+{"case_id": "a02ca3d481aa2874d76d61ab", "events": 9, "step": 19, "what": "smaller samples in X.0"}
+{"case_id": "6460b66ffa4dc71ccfbd9228", "events": 9, "step": 20, "what": "smaller samples in u1.2"}
+{"case_id": "adeab2de36cefd2f048b6f68", "events": 9, "step": 21, "what": "smaller samples in u1.2"}
+{"case_id": "6344c76b1fa86d1ff0102ec9", "events": 9, "step": 22, "what": "smaller samples in u1.2"}
+{"case_id": "12473ce97f16d0f366eeed60", "events": 9, "step": 23, "what": "smaller samples in u1.2"}
+{"report": {"cold_confirmations": {"minimal": 3, "original": 3}, "cpu_seconds": 0.93, "minimal_events": 9, "one_minimal": true, "original_events": 92, "removable_left": 2, "signature": "L2-stale-send@1|sent-after-close|old-pump-still-sending|pump|sending|bridge|", "stopped_early": false, "tests": 72, "unresolved_deletions": [], "unresolved_tests": 0}}

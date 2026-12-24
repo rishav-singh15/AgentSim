@@ -1,0 +1,160 @@
+{
+ "$id": "urn:agentsim:verdict:1",
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "additionalProperties": false,
+ "properties": {
+  "anchor_ids": {
+   "items": {
+    "type": "integer"
+   },
+   "title": "Anchor Ids",
+   "type": "array"
+  },
+  "category": {
+   "enum": [
+    "",
+    "bridge",
+    "contract",
+    "script",
+    "transport",
+    "assumption"
+   ],
+   "title": "Category",
+   "type": "string"
+  },
+  "clause": {
+   "title": "Clause",
+   "type": "string"
+  },
+  "detail": {
+   "additionalProperties": true,
+   "title": "Detail",
+   "type": "object"
+  },
+  "measured": {
+   "anyOf": [
+    {
+     "type": "integer"
+    },
+    {
+     "type": "number"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "title": "Measured"
+  },
+  "reason": {
+   "title": "Reason",
+   "type": "string"
+  },
+  "revision": {
+   "const": 1,
+   "title": "Revision",
+   "type": "integer"
+  },
+  "rule": {
+   "enum": [
+    "R3-clear",
+    "R3-stage",
+    "R3-yield",
+    "R3-restart",
+    "R3-hold",
+    "R3-history",
+    "L1-context",
+    "L1-task",
+    "L2-stale-send",
+    "L2-wrong-close",
+    "L2-registry",
+    "L3-recover",
+    "L3-listen",
+    "L5-cause",
+    "I4-local",
+    "C-format",
+    "C-identity",
+    "C-admission",
+    "ledger"
+   ],
+   "title": "Rule",
+   "type": "string"
+  },
+  "scope": {
+   "title": "Scope",
+   "type": "string"
+  },
+  "signature": {
+   "anyOf": [
+    {
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "title": "Signature"
+  },
+  "status": {
+   "enum": [
+    "PASS",
+    "FAIL",
+    "UNKNOWN",
+    "NA",
+    "INVALID"
+   ],
+   "title": "Status",
+   "type": "string"
+  },
+  "threshold": {
+   "anyOf": [
+    {
+     "type": "integer"
+    },
+    {
+     "type": "number"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "title": "Threshold"
+  },
+  "units": {
+   "anyOf": [
+    {
+     "const": "us",
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "title": "Units"
+  },
+  "witness_ids": {
+   "items": {
+    "type": "integer"
+   },
+   "title": "Witness Ids",
+   "type": "array"
+  }
+ },
+ "required": [
+  "rule",
+  "revision",
+  "scope",
+  "status",
+  "clause",
+  "category",
+  "anchor_ids",
+  "witness_ids",
+  "measured",
+  "threshold",
+  "units",
+  "reason",
+  "detail",
+  "signature"
+ ],
+ "title": "VerdictRecord",
+ "type": "object"
+}

@@ -1,0 +1,215 @@
+{
+ "schema_version": 1,
+ "examples": [
+  {
+   "id": "agent-first",
+   "path": "race/agent-first",
+   "title": "Agent first",
+   "note": "The link takes 20 ms each way and the provider notices speech 40 ms after hearing it. Both are settings.",
+   "synthetic": false,
+   "fails": [],
+   "holds": [
+    "R3-clear",
+    "R3-hold",
+    "R3-restart",
+    "R3-stage",
+    "R3-yield"
+   ],
+   "shown_in": "pair",
+   "params": {
+    "cut_ms": 400
+   }
+  },
+  {
+   "id": "participant-first",
+   "path": "race/participant-first",
+   "title": "Participant first",
+   "note": "The link takes 20 ms each way and the provider notices speech 40 ms after hearing it. Both are settings.",
+   "synthetic": false,
+   "fails": [],
+   "holds": [
+    "R3-clear",
+    "R3-hold",
+    "R3-restart",
+    "R3-stage",
+    "R3-yield"
+   ],
+   "shown_in": "pair",
+   "params": {
+    "cut_ms": -60
+   }
+  },
+  {
+   "id": "cut-early",
+   "path": "race/cut-early",
+   "title": "Cut in after 100 ms",
+   "note": "",
+   "synthetic": false,
+   "fails": [],
+   "holds": [
+    "R3-clear",
+    "R3-hold",
+    "R3-restart",
+    "R3-stage",
+    "R3-yield"
+   ],
+   "shown_in": "grid",
+   "params": {
+    "cut_ms": 100
+   }
+  },
+  {
+   "id": "cut-late",
+   "path": "race/cut-late",
+   "title": "Cut in after 700 ms",
+   "note": "",
+   "synthetic": false,
+   "fails": [],
+   "holds": [
+    "R3-clear",
+    "R3-hold",
+    "R3-restart",
+    "R3-stage",
+    "R3-yield"
+   ],
+   "shown_in": "grid",
+   "params": {
+    "cut_ms": 700
+   }
+  },
+  {
+   "id": "blocks-40",
+   "path": "race/blocks-40",
+   "title": "40 ms blocks",
+   "note": "",
+   "synthetic": false,
+   "fails": [],
+   "holds": [
+    "R3-clear",
+    "R3-hold",
+    "R3-restart",
+    "R3-stage",
+    "R3-yield"
+   ],
+   "shown_in": "grid",
+   "params": {
+    "cut_ms": 400
+   }
+  },
+  {
+   "id": "blocks-480",
+   "path": "race/blocks-480",
+   "title": "480 ms blocks",
+   "note": "",
+   "synthetic": false,
+   "fails": [],
+   "holds": [
+    "R3-clear",
+    "R3-hold",
+    "R3-restart",
+    "R3-stage",
+    "R3-yield"
+   ],
+   "shown_in": "grid",
+   "params": {
+    "cut_ms": 400
+   }
+  },
+  {
+   "id": "paced",
+   "path": "race/paced",
+   "title": "50 ms pause after each block",
+   "note": "",
+   "synthetic": false,
+   "fails": [],
+   "holds": [
+    "R3-clear",
+    "R3-hold",
+    "R3-restart",
+    "R3-stage",
+    "R3-yield"
+   ],
+   "shown_in": "grid",
+   "params": {
+    "cut_ms": 400
+   }
+  },
+  {
+   "id": "paced-blocks-40",
+   "path": "race/paced-blocks-40",
+   "title": "40 ms blocks, 50 ms pause after each",
+   "note": "The notice of the interruption waits in the same queue as the audio. 800 ms of the old reply are ahead of it, and the bridge sends 40 ms of audio every 50 ms, so the clear goes out a second later.",
+   "synthetic": false,
+   "fails": [
+    "R3-clear",
+    "R3-yield"
+   ],
+   "holds": [
+    "R3-hold",
+    "R3-restart",
+    "R3-stage"
+   ],
+   "shown_in": "grid",
+   "params": {
+    "cut_ms": 400
+   }
+  },
+  {
+   "id": "zoom",
+   "path": "race/zoom",
+   "title": "Zoom rules",
+   "note": "After the clear nothing more is heard. By MeetStream's documentation, Zoom then holds all audio back until it gets the command `resume_audio`, and the bridge never sends that. Not checked on a real platform.",
+   "synthetic": false,
+   "fails": [
+    "L3-recover"
+   ],
+   "holds": [
+    "R3-clear",
+    "R3-hold",
+    "R3-restart",
+    "R3-stage",
+    "R3-yield"
+   ],
+   "shown_in": "grid",
+   "params": {
+    "cut_ms": 400
+   }
+  },
+  {
+   "id": "negative",
+   "path": "negative",
+   "title": "One sample short of a block",
+   "note": "A real, passing case at the batching threshold: nothing of the old reply is sent.",
+   "synthetic": false,
+   "fails": [],
+   "holds": [
+    "R3-clear",
+    "R3-hold",
+    "R3-restart",
+    "R3-stage",
+    "R3-yield"
+   ],
+   "shown_in": null
+  },
+  {
+   "id": "planted-fault",
+   "path": "mutant",
+   "title": "A cleared block is sent again",
+   "note": "The planted fault M04 sends the last block of the old reply once more, right after the clear. The same stimulus on the unmodified bridge is the recording 'Agent first'.",
+   "synthetic": true,
+   "fails": [
+    "R3-restart",
+    "R3-yield"
+   ],
+   "holds": [
+    "R3-clear",
+    "R3-hold",
+    "R3-stage"
+   ],
+   "shown_in": "fault",
+   "params": {
+    "cut_ms": 400
+   }
+  }
+ ]
+}

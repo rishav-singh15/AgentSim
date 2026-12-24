@@ -1,0 +1,22 @@
+# The same three policies on eight planted faults. Frozen: see experiments/protocol.md.
+# A separate study: these faults are never pooled with behaviour of the real bridge.
+schema_version = 1
+
+[campaign]
+id = "mutants"
+purpose = "H3: how fast each policy notices planted faults"
+kind = "faults"
+arms = ["random", "swarm", "adaptive"]
+blocks = 40
+seed = 8201
+cpu_ms_per_cell = 5000
+frozen = true
+
+[campaign.strata]
+A = ["S01", "S02", "S04", "S08", "S11"]
+B = ["S07", "S09", "S10", "S12", "S13"]
+C = ["S14", "S18", "S21", "S23"]
+
+[analysis]
+seed = 8202
+primary_cpu_ms_per_cell = 1000

@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "repository": "https://github.com/meetstream-ai/meetstream-agent",
+  "branch_observed": "main",
+  "commit": "f6a2f9426764c1ea5308818ac59e9b9148362044",
+  "verified_on": "2026-12-23",
+  "rights": {
+    "license_file": null,
+    "note": "No LICENSE file and no license metadata at this commit. The README says 'open-source' and asks the user to add a licence. Treated as unresolved: acquire separately, never redistribute."
+  },
+  "files": {
+    ".env.example": "fae2d4167e65d591c7999e0218f0864945b6db9b4fe8214209ef84f481d77e98",
+    ".gitignore": "548200ca8654b28d68aef4216f80bac18194a2f04f4308b39abce29506276224",
+    ".python-version": "7b55f8e67b5623c4bef3fa691288da9437d79d3aba156de48d481db32ac7d16d",
+    "README.agents.md": "13ef15975dd14897bbf6d8aa5eb0309451a73e01a65d9d0e1bb184122129bc65",
+    "README.md": "61c157a6bea0f0bed0148a7eed21fe45d08c5f0fe9bf976d8d5344ba0bab24bc",
+    "app/__init__.py": "fbe66fad8a324867bee4217b4621ca86d0bd68b56c95fdcbb500ddd5a59d3808",
+    "app/agent.py": "674bd38d6ed58f1e9f08f96ebb0da7d33e21c653909e90293d73188390a470da",
+    "app/meetstream/__init__.py": "87a08cc2fa1ecbc04933bb049c399f966152304036d53079fa5782894ae9074c",
+    "app/meetstream/audio.py": "08d54927bf94c129ab7050e09b94b69da1251c0d9b4a5c2fde4d5c3779e3f5da",
+    "app/meetstream/config.py": "8fc90bcc0296fe7a3e2de55845fb3e16f323ecbb957915eaa58d58d0f6dd1466",
+    "app/meetstream/outbound.py": "49b03c3d8749678d2bc0a57da3fe416219e7df63b67770cdb46c9dd1a2d680cd",
+    "app/meetstream/session_token.py": "e2ee940d8fc19164c444ca66c4850399c106a30b8933ee5912199a8aee1bc90c",
+    "app/meetstream/ws_handlers.py": "1844521104be1131f9d35068ae4dceb6939a5532d96e1bff38812d650da64a40",
+    "app/realtime/__init__.py": "e538d8bffd0824361c942a453b2ee8622ffae66bf78dbbfaba86115dbf17c11b",
+    "app/realtime/events.py": "a044fc7b3b767bf27e18abe26239a43af0d27600853aa8f31d5b2c80cad79433",
+    "app/realtime/mcp.py": "d3873d9b4afa30440a80a83ce9924b06a6c3d20c29692dcd5b1250adba6b3530",
+    "app/realtime/pipeline.py": "b8e578fd6cc313b4af5a239a3e898f57b04058f58a3b979ddb552daf7a64567b",
+    "app/routes/__init__.py": "8ee38ea26aeaac88091283fd192fa77ef5a35e45d06b32a4780663788f6b7e5b",
+    "app/routes/pages.py": "2597082b5f58f1cf32f58bb08bc02dee00fcf4f517d3e075dc019c4dbc271dce",
+    "app/routes/websockets.py": "45ee8a8b5153a3b1804afd137410c098252be49104ed38731109540b8ab7c4aa",
+    "app/server.py": "5411bab5d5e2345754b95cfc14fdca16a8290ad0c6555a28d10a6c7bfe24e915",
+    "app/static/app.js": "3d7e2fe10fbea58c554287173e3e2447dec23e63248ded9dd2aac5eb51841668",
+    "app/static/index.html": "94160ec7069f83c1faf01a985d276f6271e1c6b5a12c8022e0ffa692b1620e32",
+    "docs/mcp.md": "33fb92258f23367dc2003aeea059b2a2931433e256021989425f54e037938647",
+    "main.py": "e97da008cb7574dee390ded99aba27df4589c58f594a226d8f257810773a9192",
+    "mcp.config.json": "12440c49df13183bf8900db4159732ddfa324becad0b01f53625e7e74ac6de15",
+    "pyproject.toml": "569633b785c3f0b756473e992a1b33bddde095163a8090f9bef0a27951f9c808",
+    "tests/test_bridge_auth.py": "5ccedb43ac1336ce406786678b938c31cf768e6a62872234476150a382d1e098",
+    "uv.lock": "de08a5b13f6fcbd7d6045ff41d20805b45158f785f4783bee2399efc66ddf74b"
+  },
+  "environment": {
+    "python": "3.12",
+    "lock_file": "uv.lock",
+    "expected": {
+      "openai-agents": "0.2.11",
+      "openai": "1.106.1",
+      "fastapi": "0.136.1",
+      "starlette": "1.3.1",
+      "pydantic": "2.11.7",
+      "numpy": "2.3.2",
+      "mcp": "1.30.0",
+      "anyio": "4.14.2",
+      "httpx": "0.28.1",
+      "uvicorn": "0.35.0",
+      "websockets": "15.0.1",
+      "python-dotenv": "1.1.1",
+      "ipython": "9.5.0"
+    },
+    "must_be_absent": [
+      "scipy"
+    ],
+    "resampler": "numpy.interp"
+  },
+  "sdk": {
+    "package": "openai-agents",
+    "tag": "v0.2.11",
+    "tag_commit": "f61251621627ec3b5ed92c3e156320c7d21d7b4a",
+    "wheel_matches_tag": true,
+    "files": {
+      "agents/realtime/runner.py": "29f53bbad99cf50147da1b4828dd8837d1fee449c1d2a37d7b39af9514e73a6e",
+      "agents/realtime/model.py": "2e76fda4472f9e521d5c951c95d5728a8697e65a66ac1a2ee456683497b85df0",
+      "agents/realtime/session.py": "84f231412b15879c21920627129c64fc082f1b7b2eb83567a4fcaa5683c90513",
+      "agents/realtime/model_events.py": "622c412a6ce50ab86dcc2a2c8f44b2b32669c876d9f74e39e600ebe0aafb132f",
+      "agents/realtime/events.py": "78036234dc98969ff561b765f8c3b05d15530edacaf617e09fa8b0d313719da6",
+      "agents/realtime/model_inputs.py": "396d9b9f7c03e7fa572ee9c351fdf98e11b6abf6d329b0bf0fb42efbcdda3840",
+      "agents/realtime/openai_realtime.py": "31583f3b354b982eef1d6af9f343f8d93265637d8fcc602f638d0969498ceb1d",
+      "agents/realtime/_default_tracker.py": "e0e33106f0f5327666327e8965828be36b96855cef2ba35d0cb0df3cfe7877bf",
+      "starlette/websockets.py": "9bae16d45e0974bc3eed3446547a92aa0ade6a69476d525239e210d7b11d1f28"
+    }
+  }
+}

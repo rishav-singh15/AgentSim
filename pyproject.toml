@@ -1,0 +1,82 @@
+[build-system]
+requires = ["hatchling==1.33.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "agentsim"
+version = "0.1.0"
+description = "Deterministic, offline schedule testing of a real-time meeting agent bridge"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+authors = [{ name = "Rishav Singh" }]
+dependencies = ["pydantic>=2.14,<3"]
+
+[project.scripts]
+agentsim = "agentsim.cli:main"
+
+[dependency-groups]
+dev = [
+    "hypothesis>=6.177,<7",
+    "mypy>=2.5,<3",
+    "pytest>=9.2,<10",
+    "ruff>=0.17.8,<0.18",
+]
+analysis = ["numpy>=2.5,<3", "scipy>=1.18,<2"]
+demo = ["altair>=6.4,<7", "streamlit>=1.69,<2"]
+
+[tool.uv]
+default-groups = ["dev", "analysis"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/agentsim"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"upstream.lock.json" = "agentsim/_data/upstream.lock.json"
+"configs" = "agentsim/_data/configs"
+"scenarios" = "agentsim/_data/scenarios"
+"schemas" = "agentsim/_data/schemas"
+
+[tool.hatch.build.targets.sdist]
+exclude = ["/.cache", "/runs", "/private", "/dist", "/.venv"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+extend-exclude = [".cache", "runs", "private"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "C4", "RUF"]
+ignore = [
+    "RUF001", # intentional non-ASCII fixture names
+    "RUF002",
+    "RUF003",
+    "RUF012", # class-level constant tables
+    "SIM108",
+    "B905",
+]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["src/agentsim"]
+warn_unused_ignores = false
+
+[[tool.mypy.overrides]]
+# The target stack lives in its own interpreter and is never installed here.
+module = [
+    "agents.*", "app.*", "starlette.*", "dotenv.*", "websockets.*", "uvicorn.*", "numpy.*", "scipy.*", "fastapi.*",
+]
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+# Returns exceptions of the target's websocket client, which have no type without that stack.
+module = ["agentsim.bridge.model"]
+warn_return_any = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+markers = [
+    "upstream: needs the pinned upstream checkout and its locked environment",
+    "slow: takes more than a few seconds",
+]

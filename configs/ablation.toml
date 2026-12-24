@@ -1,0 +1,23 @@
+# What each part of the adaptive policy contributes. One switch differs per arm. Ten blocks:
+# exploratory, and frozen all the same.
+schema_version = 1
+
+[campaign]
+id = "ablation"
+purpose = "exploratory: the adaptive policy with one part switched off at a time"
+kind = "upstream"
+arms = ["random", "adaptive", "uniform-parent", "no-timing", "flat-progress", "no-novelty"]
+blocks = 10
+seed = 8301
+cpu_ms_per_cell = 5000
+frozen = true
+
+[campaign.strata]
+A = ["S01", "S02", "S04", "S08", "S11"]
+B = ["S07", "S09", "S10", "S12", "S13"]
+C = ["S14", "S18", "S21", "S23"]
+D = ["S05", "S06", "S15", "S16"]
+
+[analysis]
+seed = 8302
+primary_cpu_ms_per_cell = 1000

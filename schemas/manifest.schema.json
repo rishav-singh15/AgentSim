@@ -1,0 +1,200 @@
+{
+ "$defs": {
+  "Fingerprint": {
+   "additionalProperties": false,
+   "description": "What has to match before two traces may be compared byte for byte.",
+   "properties": {
+    "bridge_sha": {
+     "pattern": "^[0-9a-f]{40}$",
+     "title": "Bridge Sha",
+     "type": "string"
+    },
+    "byteorder": {
+     "enum": [
+      "little",
+      "big"
+     ],
+     "title": "Byteorder",
+     "type": "string"
+    },
+    "hash_seed": {
+     "title": "Hash Seed",
+     "type": "string"
+    },
+    "implementation": {
+     "title": "Implementation",
+     "type": "string"
+    },
+    "libc": {
+     "title": "Libc",
+     "type": "string"
+    },
+    "loop": {
+     "title": "Loop",
+     "type": "string"
+    },
+    "machine": {
+     "title": "Machine",
+     "type": "string"
+    },
+    "numpy": {
+     "title": "Numpy",
+     "type": "string"
+    },
+    "python": {
+     "title": "Python",
+     "type": "string"
+    },
+    "resampler": {
+     "title": "Resampler",
+     "type": "string"
+    },
+    "sdk_digest": {
+     "pattern": "^[0-9a-f]{12,64}$",
+     "title": "Sdk Digest",
+     "type": "string"
+    },
+    "source_digest": {
+     "pattern": "^[0-9a-f]{12,64}$",
+     "title": "Source Digest",
+     "type": "string"
+    },
+    "system": {
+     "title": "System",
+     "type": "string"
+    },
+    "target_lock": {
+     "pattern": "^[0-9a-f]{12,64}$",
+     "title": "Target Lock",
+     "type": "string"
+    }
+   },
+   "required": [
+    "bridge_sha",
+    "source_digest",
+    "sdk_digest",
+    "target_lock",
+    "python",
+    "implementation",
+    "system",
+    "machine",
+    "libc",
+    "byteorder",
+    "numpy",
+    "resampler",
+    "loop",
+    "hash_seed"
+   ],
+   "title": "Fingerprint",
+   "type": "object"
+  }
+ },
+ "$id": "urn:agentsim:manifest:1",
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "additionalProperties": false,
+ "properties": {
+  "agentsim_version": {
+   "title": "Agentsim Version",
+   "type": "string"
+  },
+  "case_id": {
+   "pattern": "^[0-9a-f]{12,64}$",
+   "title": "Case Id",
+   "type": "string"
+  },
+  "choices_digest": {
+   "pattern": "^[0-9a-f]{12,64}$",
+   "title": "Choices Digest",
+   "type": "string"
+  },
+  "engine_digest": {
+   "pattern": "^[0-9a-f]{12,64}$",
+   "title": "Engine Digest",
+   "type": "string"
+  },
+  "files": {
+   "additionalProperties": {
+    "pattern": "^[0-9a-f]{12,64}$",
+    "type": "string"
+   },
+   "title": "Files",
+   "type": "object"
+  },
+  "fingerprint": {
+   "$ref": "#/$defs/Fingerprint"
+  },
+  "lane": {
+   "pattern": "^(upstream|mutant:M[0-9]{2})$",
+   "title": "Lane",
+   "type": "string"
+  },
+  "oracle_revision": {
+   "title": "Oracle Revision",
+   "type": "integer"
+  },
+  "profile": {
+   "enum": [
+    "B",
+    "B-lite",
+    "T"
+   ],
+   "title": "Profile",
+   "type": "string"
+  },
+  "replay_level": {
+   "enum": [
+    "D0",
+    "D1"
+   ],
+   "title": "Replay Level",
+   "type": "string"
+  },
+  "run_id": {
+   "pattern": "^[0-9a-f]{12,64}$",
+   "title": "Run Id",
+   "type": "string"
+  },
+  "schema_version": {
+   "const": 1,
+   "title": "Schema Version",
+   "type": "integer"
+  },
+  "termination": {
+   "enum": [
+    "complete",
+    "bound"
+   ],
+   "title": "Termination",
+   "type": "string"
+  },
+  "trace_digest": {
+   "pattern": "^[0-9a-f]{12,64}$",
+   "title": "Trace Digest",
+   "type": "string"
+  },
+  "verdict_digest": {
+   "pattern": "^[0-9a-f]{12,64}$",
+   "title": "Verdict Digest",
+   "type": "string"
+  }
+ },
+ "required": [
+  "schema_version",
+  "run_id",
+  "case_id",
+  "lane",
+  "profile",
+  "agentsim_version",
+  "engine_digest",
+  "oracle_revision",
+  "fingerprint",
+  "replay_level",
+  "termination",
+  "trace_digest",
+  "choices_digest",
+  "verdict_digest",
+  "files"
+ ],
+ "title": "Manifest",
+ "type": "object"
+}

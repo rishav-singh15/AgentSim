@@ -1,0 +1,383 @@
+{
+ "$defs": {
+  "CampaignReview": {
+   "additionalProperties": false,
+   "description": "One row of ``reviews.jsonl``: a distinct failure pooled over all arms of a campaign.\nNeither the arm, the block nor the time of discovery is shown to the reviewer.",
+   "properties": {
+    "counted": {
+     "title": "Counted",
+     "type": "boolean"
+    },
+    "family": {
+     "anyOf": [
+      {
+       "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:\\-]{0,95}$",
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Family"
+    },
+    "lane": {
+     "title": "Lane",
+     "type": "string"
+    },
+    "signature": {
+     "title": "Signature",
+     "type": "string"
+    },
+    "stage": {
+     "anyOf": [
+      {
+       "enum": [
+        "simulator",
+        "challenge",
+        "modelled",
+        "local-observation",
+        "adjudicated"
+       ],
+       "type": "string"
+      },
+      {
+       "enum": [
+        "unreviewed",
+        "planted-fault"
+       ],
+       "type": "string"
+      }
+     ],
+     "title": "Stage"
+    },
+    "witness": {
+     "$ref": "#/$defs/PooledWitness"
+    }
+   },
+   "required": [
+    "lane",
+    "signature",
+    "family",
+    "stage",
+    "counted",
+    "witness"
+   ],
+   "title": "CampaignReview",
+   "type": "object"
+  },
+  "CaseReview": {
+   "additionalProperties": false,
+   "description": "What was checked before a mechanism was allowed to count. One per shipped witness.",
+   "properties": {
+    "clean_twin": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/CleanTwin"
+      },
+      {
+       "type": "string"
+      }
+     ],
+     "title": "Clean Twin"
+    },
+    "cold_replays": {
+     "additionalProperties": {
+      "minimum": 0,
+      "type": "integer"
+     },
+     "propertyNames": {
+      "enum": [
+       "original",
+       "minimal"
+      ]
+     },
+     "title": "Cold Replays",
+     "type": "object"
+    },
+    "conclusion": {
+     "enum": [
+      "simulator",
+      "challenge",
+      "modelled",
+      "local-observation",
+      "adjudicated"
+     ],
+     "title": "Conclusion",
+     "type": "string"
+    },
+    "doubts": {
+     "title": "Doubts",
+     "type": "string"
+    },
+    "family": {
+     "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:\\-]{0,95}$",
+     "title": "Family",
+     "type": "string"
+    },
+    "genome": {
+     "$ref": "#/$defs/Genome"
+    },
+    "lane": {
+     "const": "upstream",
+     "title": "Lane",
+     "type": "string"
+    },
+    "located": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Located",
+     "type": "array"
+    },
+    "origin": {
+     "title": "Origin",
+     "type": "string"
+    },
+    "reduction": {
+     "$ref": "#/$defs/Reduction"
+    },
+    "repair": {
+     "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:\\-]{0,95}$",
+     "title": "Repair",
+     "type": "string"
+    },
+    "repair_adds": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Repair Adds",
+     "type": "array"
+    },
+    "repair_removes_it": {
+     "const": true,
+     "title": "Repair Removes It",
+     "type": "boolean"
+    },
+    "reviewer": {
+     "title": "Reviewer",
+     "type": "string"
+    },
+    "schema_version": {
+     "const": 1,
+     "title": "Schema Version",
+     "type": "integer"
+    },
+    "signature": {
+     "title": "Signature",
+     "type": "string"
+    }
+   },
+   "required": [
+    "schema_version",
+    "family",
+    "signature",
+    "lane",
+    "reviewer",
+    "origin",
+    "genome",
+    "located",
+    "cold_replays",
+    "reduction",
+    "clean_twin",
+    "repair",
+    "repair_removes_it",
+    "repair_adds",
+    "conclusion",
+    "doubts"
+   ],
+   "title": "CaseReview",
+   "type": "object"
+  },
+  "CleanTwin": {
+   "additionalProperties": false,
+   "description": "The minimal case with the suspected trigger taken away and every other time kept.",
+   "properties": {
+    "changed": {
+     "additionalProperties": {
+      "additionalProperties": {
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "type": "string"
+        }
+       ]
+      },
+      "type": "object"
+     },
+     "title": "Changed",
+     "type": "object"
+    },
+    "family_still_seen": {
+     "const": false,
+     "title": "Family Still Seen",
+     "type": "boolean"
+    },
+    "means": {
+     "title": "Means",
+     "type": "string"
+    },
+    "removed": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Removed",
+     "type": "array"
+    }
+   },
+   "required": [
+    "removed",
+    "changed",
+    "means",
+    "family_still_seen"
+   ],
+   "title": "CleanTwin",
+   "type": "object"
+  },
+  "Genome": {
+   "additionalProperties": false,
+   "properties": {
+    "features": {
+     "items": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:\\-]{0,95}$",
+      "type": "string"
+     },
+     "title": "Features",
+     "type": "array"
+    },
+    "params": {
+     "patternProperties": {
+      "^[A-Za-z0-9][A-Za-z0-9_.:\\-]{0,95}$": {
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "type": "string"
+        }
+       ]
+      }
+     },
+     "title": "Params",
+     "type": "object"
+    },
+    "scenario": {
+     "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:\\-]{0,95}$",
+     "title": "Scenario",
+     "type": "string"
+    },
+    "tie_seed": {
+     "pattern": "^[0-9a-f]{32}$",
+     "title": "Tie Seed",
+     "type": "string"
+    },
+    "ties": {
+     "items": {
+      "minimum": 0,
+      "type": "integer"
+     },
+     "title": "Ties",
+     "type": "array"
+    }
+   },
+   "required": [
+    "scenario",
+    "params",
+    "features",
+    "ties",
+    "tie_seed"
+   ],
+   "title": "Genome",
+   "type": "object"
+  },
+  "PooledWitness": {
+   "additionalProperties": false,
+   "properties": {
+    "genome": {
+     "$ref": "#/$defs/Genome"
+    },
+    "trace_digest": {
+     "pattern": "^[0-9a-f]{12,64}$",
+     "title": "Trace Digest",
+     "type": "string"
+    }
+   },
+   "required": [
+    "genome",
+    "trace_digest"
+   ],
+   "title": "PooledWitness",
+   "type": "object"
+  },
+  "Reduction": {
+   "additionalProperties": false,
+   "properties": {
+    "minimal_events": {
+     "minimum": 0,
+     "title": "Minimal Events",
+     "type": "integer"
+    },
+    "one_minimal": {
+     "title": "One Minimal",
+     "type": "boolean"
+    },
+    "original_events": {
+     "minimum": 0,
+     "title": "Original Events",
+     "type": "integer"
+    },
+    "removable_left": {
+     "minimum": 0,
+     "title": "Removable Left",
+     "type": "integer"
+    },
+    "stopped_early": {
+     "title": "Stopped Early",
+     "type": "boolean"
+    },
+    "tests": {
+     "minimum": 0,
+     "title": "Tests",
+     "type": "integer"
+    },
+    "unresolved_deletions": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Unresolved Deletions",
+     "type": "array"
+    },
+    "unresolved_tests": {
+     "minimum": 0,
+     "title": "Unresolved Tests",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "original_events",
+    "minimal_events",
+    "removable_left",
+    "one_minimal",
+    "unresolved_deletions",
+    "tests",
+    "unresolved_tests",
+    "stopped_early"
+   ],
+   "title": "Reduction",
+   "type": "object"
+  }
+ },
+ "$id": "urn:agentsim:review:1",
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "anyOf": [
+  {
+   "$ref": "#/$defs/CaseReview"
+  },
+  {
+   "$ref": "#/$defs/CampaignReview"
+  }
+ ],
+ "description": "``cases/*/*/review.json`` and the rows of ``experiments/results/*/reviews.jsonl``.",
+ "title": "ReviewFile"
+}

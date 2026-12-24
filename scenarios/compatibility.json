@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "group": "compatibility",
+  "scenarios": [
+    {
+      "id": "S16", "title": "Whose audio is ignored", "priority": "P1", "stratum": "D",
+      "basis": ["R", "M6"], "profiles": ["B"], "evidence": "default speaker filter",
+      "expects": "The agent's own audio is dropped and people are heard.",
+      "rules": ["C-identity", "R3-yield"],
+      "goal": ["x_rendered", "filtered_input", "interrupt_noticed"],
+      "features": ["jitter", "disconnect", "pacing", "extra_tail"],
+      "params": {
+        "who": {"kind": "choice", "values": ["person", "self", "configured", "substring"], "default": "person", "tag": "profile"},
+        "cut_us": {"kind": "race", "low": 0, "high": 600000, "marks": [1000, 20000, 100000], "default": 100000, "tag": "timing"}
+      }
+    },
+    {
+      "id": "S19", "title": "The same speech in each documented frame format", "priority": "P0", "stratum": "diagnostic",
+      "basis": ["M6", "R"], "profiles": ["B"], "evidence": "documented wire formats",
+      "expects": "Every documented format reaches the model.",
+      "rules": ["C-format"],
+      "goal": [],
+      "features": [],
+      "params": {
+        "wire": {"kind": "choice", "values": ["01", "04-24", "04-32", "switch", "legacy"], "default": "01", "tag": "profile"}
+      }
+    },
+    {
+      "id": "S20", "title": "The reply is generated around admission", "priority": "P0", "stratum": "diagnostic",
+      "basis": ["M7", "R"], "profiles": ["B"], "evidence": "documented admission rule",
+      "expects": "Audio sent before admission is not counted as played.",
+      "rules": ["C-admission", "L3-recover"],
+      "goal": [],
+      "features": [],
+      "params": {
+        "offset_us": {"kind": "race", "low": -100000, "high": 100000, "marks": [-100000, 0, 100000], "default": -100000, "tag": "timing"},
+        "platform": {"kind": "choice", "values": ["meet", "zoom", "teams"], "default": "meet", "tag": "profile"}
+      }
+    },
+    {
+      "id": "S22", "title": "What the SDK asks the provider to keep after an interruption", "priority": "P1", "stratum": "diagnostic",
+      "basis": ["S", "O2"], "profiles": ["T"], "evidence": "the SDK's own estimate against modelled playback",
+      "expects": "The requested cut does not exceed what was played.",
+      "rules": ["R3-history"],
+      "goal": [],
+      "features": [],
+      "params": {
+        "interrupt_us": {"kind": "choice", "values": [0, 1000, 100000, 239000, 241000, 600000], "default": 600000, "tag": "timing"},
+        "speedup": {"kind": "choice", "values": [1, 2, 4, 8], "default": 4, "tag": "block"},
+        "chunk_ms": {"kind": "choice", "values": [40, 240, 480], "default": 240, "tag": "block"},
+        "start_buffer_us": {"kind": "choice", "values": [0, 20000, 60000], "default": 0, "tag": "profile"}
+      }
+    }
+  ]
+}

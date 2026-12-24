@@ -1,0 +1,60 @@
+{"case_id": "f6ab5e73c813801f055d17d1", "events": 94, "step": 1, "what": "removed parts of a turn"}
+{"case_id": "6b3ff66ca3a2d84dc0f2faa1", "events": 93, "step": 2, "what": "removed parts of a turn"}
+{"case_id": "0570fa3f52d89e854433aa0a", "events": 82, "step": 3, "what": "removed single events"}
+{"case_id": "851a203186be871f97b4d83d", "events": 73, "step": 4, "what": "removed single events"}
+{"case_id": "393d58427cb7caec01a56f8d", "events": 67, "step": 5, "what": "removed single events"}
+{"case_id": "869bbb352f568e1bb7cee717", "events": 64, "step": 6, "what": "removed single events"}
+{"case_id": "fde1bca4abf54afa808f805a", "events": 62, "step": 7, "what": "removed single events"}
+{"case_id": "90a64b34a6f8fcd271c11245", "events": 60, "step": 8, "what": "removed single events"}
+{"case_id": "b5a0cfba5179a8ee98c0f7ce", "events": 59, "step": 9, "what": "removed single events"}
+{"case_id": "2d2b4311fadb4fea8810d5cf", "events": 58, "step": 10, "what": "removed single events"}
+{"case_id": "2937ea9d8a02a22259534e8d", "events": 57, "step": 11, "what": "joined X.1 to X.0"}
+{"case_id": "2947517c9aeb8ab6934d8448", "events": 56, "step": 12, "what": "joined X.2 to X.0"}
+{"case_id": "1b23ad34cdb1160f03f535ff", "events": 55, "step": 13, "what": "joined X.3 to X.0"}
+{"case_id": "1b4de80b24b15ab2090fd53d", "events": 54, "step": 14, "what": "joined X.4 to X.0"}
+{"case_id": "b070a6f2583e2923f70249fb", "events": 53, "step": 15, "what": "joined X.5 to X.0"}
+{"case_id": "628a13ab67f09849ef4b10e3", "events": 52, "step": 16, "what": "joined X.6 to X.0"}
+{"case_id": "68a39ee3f52dd6582134b289", "events": 51, "step": 17, "what": "joined X.7 to X.0"}
+{"case_id": "25f48da4fb96d09582f3db69", "events": 50, "step": 18, "what": "joined X.8 to X.0"}
+{"case_id": "beef48b8c24a1203bfdaa805", "events": 49, "step": 19, "what": "joined X.9 to X.0"}
+{"case_id": "c7f29b1ebd5d31472775f141", "events": 48, "step": 20, "what": "joined X.10 to X.0"}
+{"case_id": "a3407baac83917fc9bfcec08", "events": 47, "step": 21, "what": "joined X.11 to X.0"}
+{"case_id": "904cd85250f46eb5f7653853", "events": 46, "step": 22, "what": "joined X.12 to X.0"}
+{"case_id": "623d2e55a2667b2ef0b8b71a", "events": 45, "step": 23, "what": "joined X.13 to X.0"}
+{"case_id": "16649c3711a43797fd9411a3", "events": 44, "step": 24, "what": "joined X.14 to X.0"}
+{"case_id": "528175bd7c6a18681c73b697", "events": 43, "step": 25, "what": "joined X.15 to X.0"}
+{"case_id": "cac5cf311b001d024128e6c8", "events": 42, "step": 26, "what": "joined X.16 to X.0"}
+{"case_id": "9e701c0aa6c8fdfd86211f58", "events": 41, "step": 27, "what": "joined X.17 to X.0"}
+{"case_id": "ece3cdb32f85e8b3942a337f", "events": 40, "step": 28, "what": "joined X.18 to X.0"}
+{"case_id": "9829d33a8d35e9dc29457769", "events": 39, "step": 29, "what": "joined X.19 to X.0"}
+{"case_id": "77225d81f719a627d5fb555d", "events": 38, "step": 30, "what": "joined X.20 to X.0"}
+{"case_id": "4837df9f69860b8f5098925d", "events": 37, "step": 31, "what": "joined X.21 to X.0"}
+{"case_id": "41fa6214c3cafd062df0a05d", "events": 36, "step": 32, "what": "joined X.22 to X.0"}
+{"case_id": "52001b69961f629a97bd92ca", "events": 35, "step": 33, "what": "joined X.23 to X.0"}
+{"case_id": "88d32ec4763fcdf428353bf4", "events": 34, "step": 34, "what": "joined X.24 to X.0"}
+{"case_id": "907687c61561901ded136379", "events": 33, "step": 35, "what": "joined X.26 to X.25"}
+{"case_id": "5a925da8c006fe91141a637c", "events": 32, "step": 36, "what": "joined X.27 to X.25"}
+{"case_id": "69290928123ceb0c322577d7", "events": 31, "step": 37, "what": "joined X.28 to X.25"}
+{"case_id": "0f97d94533702fc5a038d357", "events": 30, "step": 38, "what": "joined X.29 to X.25"}
+{"case_id": "dca3a1b9ed966f476733c157", "events": 29, "step": 39, "what": "joined X.30 to X.25"}
+{"case_id": "8eab3b96240631d24f26a5ea", "events": 28, "step": 40, "what": "joined X.31 to X.25"}
+{"case_id": "33deb53c837b9c286aa3a886", "events": 27, "step": 41, "what": "joined X.32 to X.25"}
+{"case_id": "a99df7b79b5ed76c2e73d189", "events": 26, "step": 42, "what": "joined X.33 to X.25"}
+{"case_id": "9a066bf75ab635d9570a6551", "events": 25, "step": 43, "what": "joined X.34 to X.25"}
+{"case_id": "2e84e10ee96f1a0144f27352", "events": 24, "step": 44, "what": "joined X.37 to X.36"}
+{"case_id": "c0e1f847d59e42a088c25e6a", "events": 23, "step": 45, "what": "joined Y.1 to Y.0"}
+{"case_id": "006cab7286bf7123459dd6b5", "events": 22, "step": 46, "what": "joined Y.2 to Y.0"}
+{"case_id": "a355b227b49eefa4c43ca962", "events": 21, "step": 47, "what": "joined Y.3 to Y.0"}
+{"case_id": "ac51a7d3329dd982343a3962", "events": 20, "step": 48, "what": "joined Y.4 to Y.0"}
+{"case_id": "c5a5572a3d747d895f722363", "events": 19, "step": 49, "what": "joined Y.5 to Y.0"}
+{"case_id": "7a353de4b840ce60f9d11eb9", "events": 18, "step": 50, "what": "joined Y.6 to Y.0"}
+{"case_id": "925a17fe397a6fd83ea67f34", "events": 17, "step": 51, "what": "joined Y.7 to Y.0"}
+{"case_id": "489768553839c73170d4fb52", "events": 16, "step": 52, "what": "joined Y.8 to Y.0"}
+{"case_id": "bc3ead1df9c7d5df79d5b0f0", "events": 15, "step": 53, "what": "joined Y.9 to Y.0"}
+{"case_id": "841193bb52fcfdfecb0052e3", "events": 15, "step": 54, "what": "first legal order at every tie"}
+{"case_id": "2c58f4387b366b6ef5453e95", "events": 15, "step": 55, "what": "smaller start in open.a1"}
+{"case_id": "dba545ca6d2d3129f99965b9", "events": 15, "step": 56, "what": "smaller start in admit"}
+{"case_id": "2d602013d9e20b0e579fb83e", "events": 15, "step": 57, "what": "smaller wait in X.0"}
+{"case_id": "8338f4a0fa1a5ba7dbfd9001", "events": 15, "step": 58, "what": "smaller wait in X.25"}
+{"case_id": "1d74dc2e9ae6098cae9c257a", "events": 15, "step": 59, "what": "smaller wait in Y.0"}
+{"report": {"cold_confirmations": {"minimal": 3, "original": 3}, "cpu_seconds": 9.29, "minimal_events": 15, "one_minimal": true, "original_events": 95, "removable_left": 8, "signature": "L2-stale-send@1|sent-after-close|buffer-inherited-by-next-session|staging-buffer|sending|bridge|", "stopped_early": false, "tests": 410, "unresolved_deletions": [], "unresolved_tests": 0}}

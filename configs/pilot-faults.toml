@@ -1,0 +1,20 @@
+# Pilot for the planted-fault study. Its blocks never enter an estimate.
+schema_version = 1
+
+[campaign]
+id = "pilot-faults"
+purpose = "check the planned budget; not evidence"
+kind = "faults"
+arms = ["random", "swarm", "adaptive"]
+blocks = 5
+seed = 7301
+cpu_ms_per_cell = 5000
+
+[campaign.strata]
+A = ["S01", "S02", "S04", "S08", "S11"]
+B = ["S07", "S09", "S10", "S12", "S13"]
+C = ["S14", "S18", "S21", "S23"]
+
+[analysis]
+seed = 7302
+primary_cpu_ms_per_cell = 1000

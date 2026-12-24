@@ -1,0 +1,55 @@
+{
+ "clean_twin": {
+  "changed": {},
+  "family_still_seen": false,
+  "means": "the provider answers the first connection",
+  "removed": [
+   "start_fault"
+  ]
+ },
+ "cold_replays": {
+  "minimal": 3,
+  "original": 3
+ },
+ "conclusion": "adjudicated",
+ "doubts": "Needs the model connection to fail once at the start. Also reproduced on a real server over loopback.",
+ "family": "failed-start-locks-channel",
+ "genome": {
+  "features": [],
+  "params": {
+   "connect_us": 50000,
+   "error": "timeout",
+   "open_order": "tie",
+   "retry_us": 150000
+  },
+  "scenario": "S23",
+  "tie_seed": "bb6569b198b1914407c6076686433c6a",
+  "ties": []
+ },
+ "lane": "upstream",
+ "located": [
+  "app/realtime/pipeline.py:175-188",
+  "app/realtime/pipeline.py:198-203",
+  "app/meetstream/ws_handlers.py:47-50",
+  "app/meetstream/ws_handlers.py:68-70"
+ ],
+ "origin": "random cases with development seeds, before any reported campaign",
+ "reduction": {
+  "minimal_events": 7,
+  "one_minimal": true,
+  "original_events": 49,
+  "removable_left": 0,
+  "stopped_early": false,
+  "tests": 6,
+  "unresolved_deletions": [],
+  "unresolved_tests": 0
+ },
+ "repair": "P2",
+ "repair_adds": [
+  "L1-task@1|stranded-pump|last-channel-gone|pump|waiting-on-closed-queue|bridge|"
+ ],
+ "repair_removes_it": true,
+ "reviewer": "One reviewer: the implementing agent. Not reviewed by MeetStream, and not independent of the harness.",
+ "schema_version": 1,
+ "signature": "L2-registry@1|dead-socket-registered|session-start-failed|control-registry|handler-ended|bridge|"
+}

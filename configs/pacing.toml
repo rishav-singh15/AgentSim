@@ -1,0 +1,30 @@
+# Two fixed grids, chosen by hand and independent of every search policy. The same incident
+# is replayed under each setting. They describe these schedules, not real calls.
+schema_version = 1
+
+[sweep]
+id = "pacing"
+purpose = "H4: how block size and pacing change the time from being told to sending the clear"
+
+[[sweep.parts]]
+name = "clear"
+scenario = "S24"
+
+# 52 speech onsets, 23 ms apart so that they fall at many different points of a block. The
+# provider always produces speech four times faster than it is spoken.
+[sweep.parts.grid]
+chunk_ms = [40, 240, 480]
+pace_ms = [0, 10, 50]
+delta_samples = [480, 6000]
+speedup = [4]
+cut_us = { from = 7000, to = 1180000, step = 23000 }
+
+[[sweep.parts]]
+name = "history"
+scenario = "S22"
+
+[sweep.parts.grid]
+speedup = [1, 2, 4, 8]
+chunk_ms = [40, 240, 480]
+start_buffer_us = [0, 60000]
+interrupt_us = [0, 1000, 100000, 239000, 241000, 600000]

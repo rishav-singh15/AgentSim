@@ -1,0 +1,60 @@
+{
+ "clean_twin": {
+  "changed": {
+   "lost": {
+    "mode": "ok"
+   }
+  },
+  "family_still_seen": false,
+  "means": "the provider hangs up with close code 1000 instead of 1001",
+  "removed": []
+ },
+ "cold_replays": {
+  "minimal": 3,
+  "original": 3
+ },
+ "conclusion": "adjudicated",
+ "doubts": "OpenAI documents a 60-minute session limit but not the close code it uses, so whether this happens at that limit is not established. Also reproduced with the SDK's real websocket client against a local server.",
+ "family": "closed-session-not-recognised",
+ "genome": {
+  "features": [
+   "pacing"
+  ],
+  "params": {
+   "chunk_ms": 240,
+   "close_us": 200000,
+   "delta_samples": 480,
+   "fail_us": 495000,
+   "failure": "lost_away",
+   "pace_ms": 50
+  },
+  "scenario": "S21",
+  "tie_seed": "f5bdfe34555121e199d24af130a9da72",
+  "ties": []
+ },
+ "lane": "upstream",
+ "located": [
+  "app/realtime/pipeline.py:225-236",
+  "app/realtime/pipeline.py:78-79",
+  "app/realtime/pipeline.py:258-261"
+ ],
+ "origin": "random cases with development seeds, before any reported campaign",
+ "reduction": {
+  "minimal_events": 9,
+  "one_minimal": true,
+  "original_events": 139,
+  "removable_left": 2,
+  "stopped_early": false,
+  "tests": 64,
+  "unresolved_deletions": [],
+  "unresolved_tests": 0
+ },
+ "repair": "P4",
+ "repair_adds": [
+  "L1-task@1|stranded-pump|provider-send-failed|pump|waiting-on-closed-queue|bridge|"
+ ],
+ "repair_removes_it": true,
+ "reviewer": "One reviewer: the implementing agent. Not reviewed by MeetStream, and not independent of the harness.",
+ "schema_version": 1,
+ "signature": "L3-listen@1|speech-lost|hang-up-not-recognised-away|session|received|bridge|"
+}

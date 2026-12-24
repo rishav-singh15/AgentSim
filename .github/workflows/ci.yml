@@ -1,0 +1,127 @@
+# Runs on pull requests and on main. Read-only token, no secrets, pinned actions.
+# The bridge is fetched from its own repository inside the job and is never stored as an artifact.
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  UV_VERSION: "0.11.32"
+  UV_PYTHON: "3.12.3"
+
+jobs:
+  quality:
+    name: Quality and package
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: ${{ env.UV_VERSION }}
+      - run: uv lock --check
+      - run: uv sync --locked --group dev --group analysis
+      - run: uv run --no-sync ruff check .
+      - run: uv run --no-sync ruff format --check .
+      - run: uv run --no-sync mypy src/agentsim
+      - name: Schemas are current
+        run: |
+          uv run --no-sync python -m agentsim.contracts --write .
+          git diff --exit-code -- schemas experiments/review-schema.json
+      - run: uv build
+      - name: The wheel works on its own
+        run: |
+          uv venv "$RUNNER_TEMP/wheel env"
+          uv pip install --python "$RUNNER_TEMP/wheel env/bin/python" dist/*.whl
+          cd "$RUNNER_TEMP"
+          "$RUNNER_TEMP/wheel env/bin/agentsim" --help
+          "$RUNNER_TEMP/wheel env/bin/agentsim" doctor || test $? -eq 3
+
+  core:
+    name: Core and properties
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: ${{ env.UV_VERSION }}
+      - run: uv sync --locked --group dev --group analysis
+      - name: Tests that do not need the bridge
+        run: uv run --no-sync pytest -q -rs -m "not upstream"
+
+  upstream:
+    name: Real bridge
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      AGENTSIM_REQUIRE_UPSTREAM: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: ${{ env.UV_VERSION }}
+      - run: uv sync --locked --group dev --group analysis
+      - name: Fetch and verify the pinned bridge
+        run: uv run --no-sync agentsim setup --fetch-upstream
+      - run: uv run --no-sync agentsim doctor
+      - run: uv run --no-sync pytest -q -rs -m upstream
+      - run: uv run --no-sync agentsim regress
+      - run: uv run --no-sync agentsim regress --index examples/index.json
+      - run: uv run --no-sync agentsim bench --config configs/smoke.toml
+
+  demo:
+    name: Demo from its own requirements
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: ${{ env.UV_VERSION }}
+      - name: Install only what the demo names
+        run: |
+          uv venv demo-env
+          uv pip install --python demo-env/bin/python -r demo/requirements.txt pytest==9.2.0
+      - run: demo-env/bin/python -m pytest -q tests/integration/test_demo.py -p no:cacheprovider --noconftest
+      - name: The same demo in the browser of the runner
+        run: |
+          uv pip install --python demo-env/bin/python playwright==1.63.0
+          demo-env/bin/python -m pytest -q -rs tests/integration/test_demo_browser.py -p no:cacheprovider --noconftest
+
+  release-checks:
+    name: Privacy and release
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: ${{ env.UV_VERSION }}
+      - run: uv sync --locked --group dev --group analysis
+      - run: uv run --no-sync python scripts/verify_release.py
+      - name: The archive builds the same way twice
+        run: |
+          uv run --no-sync python scripts/package_zip.py --out dist/one
+          uv run --no-sync python scripts/package_zip.py --out dist/two
+          cmp dist/one/*.zip dist/two/*.zip

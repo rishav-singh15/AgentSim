@@ -1,0 +1,18 @@
+# Read-only demo: one calm light theme, no usage statistics, no uploads.
+[theme]
+base = "light"
+primaryColor = "#1a57a6"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f5f6f7"
+textColor = "#191919"
+font = "sans-serif"
+
+[browser]
+gatherUsageStats = false
+
+[server]
+maxUploadSize = 1
+
+[client]
+toolbarMode = "minimal"
+showErrorDetails = "none"

@@ -1,0 +1,21 @@
+# Pilot: checks throughput, isolation and whether a cell sees enough cases. Its blocks use
+# their own seed and never enter a final estimate.
+schema_version = 1
+
+[campaign]
+id = "pilot"
+purpose = "choose the budget; not evidence"
+kind = "upstream"
+arms = ["random", "swarm", "adaptive"]
+blocks = 5
+seed = 7001
+cpu_ms_per_cell = 15000
+
+[campaign.strata]
+A = ["S01", "S02", "S04", "S08", "S11"]
+B = ["S07", "S09", "S10", "S12", "S13"]
+C = ["S14", "S18", "S21", "S23"]
+D = ["S05", "S06", "S15", "S16"]
+
+[analysis]
+seed = 7002

@@ -1,0 +1,13 @@
+{"available_keys":["X.28","frame:u1.0"],"domain_hash":"6af4ba75f280e84b","occurrence":0,"raw_draw":1763706281,"reason":"stream","selected_key":"frame:u1.0","site":"tie"}
+{"available_keys":["X.32","frame:u1.1"],"domain_hash":"016830c149d122e0","occurrence":1,"raw_draw":1401645429,"reason":"stream","selected_key":"frame:u1.1","site":"tie"}
+{"available_keys":["X.36","u1.notice","frame:u1.2"],"domain_hash":"71cb1e0c81df2f70","occurrence":2,"raw_draw":1240767220,"reason":"stream","selected_key":"u1.notice","site":"tie"}
+{"available_keys":["X.36","frame:u1.2"],"domain_hash":"0a35353ce8b09ccf","occurrence":3,"raw_draw":1960969924,"reason":"stream","selected_key":"X.36","site":"tie"}
+{"available_keys":["X.40","frame:u1.3"],"domain_hash":"a95be98d32ee11b8","occurrence":4,"raw_draw":3486992766,"reason":"stream","selected_key":"X.40","site":"tie"}
+{"available_keys":["frame:u1.3","cancel.done:X"],"domain_hash":"339518602cbb0eb3","occurrence":5,"raw_draw":3247311398,"reason":"stream","selected_key":"frame:u1.3","site":"tie"}
+{"available_keys":["X.44","frame:u1.4","text:ack1"],"domain_hash":"b224eb197375d800","occurrence":6,"raw_draw":243269016,"reason":"stream","selected_key":"X.44","site":"tie"}
+{"available_keys":["frame:u1.4","text:ack1"],"domain_hash":"47215bee990b62a4","occurrence":7,"raw_draw":638604972,"reason":"stream","selected_key":"frame:u1.4","site":"tie"}
+{"available_keys":["X.48","frame:u1.5"],"domain_hash":"a2420823f8f45e02","occurrence":8,"raw_draw":495556216,"reason":"stream","selected_key":"X.48","site":"tie"}
+{"available_keys":["X.52","frame:u1.6"],"domain_hash":"a32a9cc997b8863b","occurrence":9,"raw_draw":4245757709,"reason":"stream","selected_key":"frame:u1.6","site":"tie"}
+{"available_keys":["X.56","frame:u1.7"],"domain_hash":"d50ab95e1aa1c714","occurrence":10,"raw_draw":2894988173,"reason":"stream","selected_key":"frame:u1.7","site":"tie"}
+{"available_keys":["frame:u1.8","X.done"],"domain_hash":"65ddbbb5db6e4573","occurrence":11,"raw_draw":3640606955,"reason":"stream","selected_key":"X.done","site":"tie"}
+{"available_keys":["finale:control","finale:audio"],"domain_hash":"2f1494680406569d","occurrence":12,"raw_draw":873820414,"reason":"stream","selected_key":"finale:control","site":"tie"}

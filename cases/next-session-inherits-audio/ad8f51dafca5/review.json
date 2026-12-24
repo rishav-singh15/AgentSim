@@ -1,0 +1,57 @@
+{
+ "clean_twin": {
+  "changed": {},
+  "family_still_seen": false,
+  "means": "the provider connection closes at once",
+  "removed": [
+   "slow_close"
+  ]
+ },
+ "cold_replays": {
+  "minimal": 3,
+  "original": 3
+ },
+ "conclusion": "adjudicated",
+ "doubts": "Needs pacing, a slow provider close and a quick reconnect together. Rare in random search.",
+ "family": "next-session-inherits-audio",
+ "genome": {
+  "features": [
+   "pacing"
+  ],
+  "params": {
+   "close_us": 200000,
+   "end_at_us": 365000,
+   "end_gap_us": 10000,
+   "end_order": "control_first",
+   "pace_ms": 50,
+   "provider_end": "none",
+   "reopen_us": 0
+  },
+  "scenario": "S14",
+  "tie_seed": "146816086fd1172e46d1e63a77171f48",
+  "ties": []
+ },
+ "lane": "upstream",
+ "located": [
+  "app/realtime/pipeline.py:142-153"
+ ],
+ "origin": "random cases with development seeds, before any reported campaign",
+ "reduction": {
+  "minimal_events": 15,
+  "one_minimal": true,
+  "original_events": 95,
+  "removable_left": 8,
+  "stopped_early": false,
+  "tests": 410,
+  "unresolved_deletions": [],
+  "unresolved_tests": 0
+ },
+ "repair": "P3",
+ "repair_adds": [
+  "L3-recover@1|never-heard|staged-never-sent|new-reply|lost|bridge|"
+ ],
+ "repair_removes_it": true,
+ "reviewer": "One reviewer: the implementing agent. Not reviewed by MeetStream, and not independent of the harness.",
+ "schema_version": 1,
+ "signature": "L2-stale-send@1|sent-after-close|buffer-inherited-by-next-session|staging-buffer|sending|bridge|"
+}

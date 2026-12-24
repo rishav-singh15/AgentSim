@@ -1,0 +1,28 @@
+# Third-party source and environments are acquired separately and never tracked.
+.cache/
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Local evidence and private material.
+runs/
+private/
+*.log
+
+# Credentials and live captures must never enter the tree.
+.env
+.env.*
+*.pem
+*.key
+secrets.toml
+*.pcap
+*.wav
+
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.hypothesis/
+.DS_Store

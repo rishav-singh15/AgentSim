@@ -1,0 +1,4 @@
+{"available_keys":["open.c1","open.a1","drop.c1"],"domain_hash":"f37e7ce55df37881","occurrence":0,"raw_draw":0,"reason":"tape","selected_key":"open.c1","site":"tie"}
+{"available_keys":["open.a1","drop.c1"],"domain_hash":"c58e8d754147de46","occurrence":1,"raw_draw":0,"reason":"tape","selected_key":"open.a1","site":"tie"}
+{"available_keys":["text:ready.c1","text:ready.a1"],"domain_hash":"f1d52e94a6c46a8e","occurrence":2,"raw_draw":0,"reason":"tape","selected_key":"text:ready.c1","site":"tie"}
+{"available_keys":["text:ready.a1","drop.c1~notice"],"domain_hash":"09be3bd9d52585cb","occurrence":3,"raw_draw":3956109048,"reason":"stream","selected_key":"text:ready.a1","site":"tie"}

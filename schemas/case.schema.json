@@ -1,0 +1,748 @@
+{
+ "$defs": {
+  "Assertions": {
+   "additionalProperties": false,
+   "properties": {
+    "goal": {
+     "items": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:\\-]{0,95}$",
+      "type": "string"
+     },
+     "title": "Goal",
+     "type": "array"
+    },
+    "rules": {
+     "items": {
+      "enum": [
+       "R3-clear",
+       "R3-stage",
+       "R3-yield",
+       "R3-restart",
+       "R3-hold",
+       "R3-history",
+       "L1-context",
+       "L1-task",
+       "L2-stale-send",
+       "L2-wrong-close",
+       "L2-registry",
+       "L3-recover",
+       "L3-listen",
+       "L5-cause",
+       "I4-local",
+       "C-format",
+       "C-identity",
+       "C-admission"
+      ],
+      "type": "string"
+     },
+     "title": "Rules",
+     "type": "array"
+    }
+   },
+   "required": [
+    "rules",
+    "goal"
+   ],
+   "title": "Assertions",
+   "type": "object"
+  },
+  "Budgets": {
+   "additionalProperties": false,
+   "properties": {
+    "epsilon_us": {
+     "maximum": 60000000,
+     "minimum": 0,
+     "title": "Epsilon Us",
+     "type": "integer"
+    },
+    "reaction_us": {
+     "maximum": 60000000,
+     "minimum": 0,
+     "title": "Reaction Us",
+     "type": "integer"
+    },
+    "recover_us": {
+     "maximum": 60000000,
+     "minimum": 0,
+     "title": "Recover Us",
+     "type": "integer"
+    },
+    "yield_us": {
+     "maximum": 60000000,
+     "minimum": 0,
+     "title": "Yield Us",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "yield_us",
+    "reaction_us",
+    "recover_us",
+    "epsilon_us"
+   ],
+   "title": "Budgets",
+   "type": "object"
+  },
+  "Finale": {
+   "additionalProperties": false,
+   "properties": {
+    "gap_us": {
+     "maximum": 60000000,
+     "minimum": 0,
+     "title": "Gap Us",
+     "type": "integer"
+    },
+    "order": {
+     "enum": [
+      "control_first",
+      "audio_first",
+      "tie"
+     ],
+     "title": "Order",
+     "type": "string"
+    },
+    "settle_us": {
+     "maximum": 60000000,
+     "minimum": 0,
+     "title": "Settle Us",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "order",
+    "gap_us",
+    "settle_us"
+   ],
+   "title": "Finale",
+   "type": "object"
+  },
+  "Genome": {
+   "additionalProperties": false,
+   "properties": {
+    "features": {
+     "items": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:\\-]{0,95}$",
+      "type": "string"
+     },
+     "title": "Features",
+     "type": "array"
+    },
+    "params": {
+     "patternProperties": {
+      "^[A-Za-z0-9][A-Za-z0-9_.:\\-]{0,95}$": {
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "type": "string"
+        }
+       ]
+      }
+     },
+     "title": "Params",
+     "type": "object"
+    },
+    "scenario": {
+     "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:\\-]{0,95}$",
+     "title": "Scenario",
+     "type": "string"
+    },
+    "tie_seed": {
+     "pattern": "^[0-9a-f]{32}$",
+     "title": "Tie Seed",
+     "type": "string"
+    },
+    "ties": {
+     "items": {
+      "minimum": 0,
+      "type": "integer"
+     },
+     "title": "Ties",
+     "type": "array"
+    }
+   },
+   "required": [
+    "scenario",
+    "params",
+    "features",
+    "ties",
+    "tie_seed"
+   ],
+   "title": "Genome",
+   "type": "object"
+  },
+  "Item": {
+   "additionalProperties": false,
+   "properties": {
+    "band": {
+     "exclusiveMaximum": 15,
+     "minimum": 0,
+     "title": "Band",
+     "type": "integer"
+    },
+    "gen": {
+     "minimum": 1,
+     "title": "Gen",
+     "type": "integer"
+    },
+    "response": {
+     "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:\\-]{0,95}$",
+     "title": "Response",
+     "type": "string"
+    },
+    "samples": {
+     "exclusiveMinimum": 0,
+     "title": "Samples",
+     "type": "integer"
+    },
+    "turn": {
+     "minimum": 0,
+     "title": "Turn",
+     "type": "integer"
+    },
+    "viable": {
+     "title": "Viable",
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "band",
+    "response",
+    "turn",
+    "gen",
+    "samples",
+    "viable"
+   ],
+   "title": "Item",
+   "type": "object"
+  },
+  "Limits": {
+   "additionalProperties": false,
+   "properties": {
+    "drain_us": {
+     "maximum": 60000000,
+     "minimum": 0,
+     "title": "Drain Us",
+     "type": "integer"
+    },
+    "records": {
+     "exclusiveMinimum": 0,
+     "maximum": 200000,
+     "title": "Records",
+     "type": "integer"
+    },
+    "turns": {
+     "exclusiveMinimum": 0,
+     "maximum": 1000000,
+     "title": "Turns",
+     "type": "integer"
+    },
+    "virtual_us": {
+     "maximum": 60000000,
+     "minimum": 0,
+     "title": "Virtual Us",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "virtual_us",
+    "drain_us",
+    "records",
+    "turns"
+   ],
+   "title": "Limits",
+   "type": "object"
+  },
+  "Link": {
+   "additionalProperties": false,
+   "properties": {
+    "audio_in_us": {
+     "maximum": 60000000,
+     "minimum": 0,
+     "title": "Audio In Us",
+     "type": "integer"
+    },
+    "control_in_us": {
+     "maximum": 60000000,
+     "minimum": 0,
+     "title": "Control In Us",
+     "type": "integer"
+    },
+    "control_out_us": {
+     "maximum": 60000000,
+     "minimum": 0,
+     "title": "Control Out Us",
+     "type": "integer"
+    },
+    "jitter": {
+     "additionalProperties": {
+      "items": {
+       "maximum": 60000000,
+       "minimum": 0,
+       "type": "integer"
+      },
+      "type": "array"
+     },
+     "propertyNames": {
+      "enum": [
+       "audio_in",
+       "control_in",
+       "control_out"
+      ]
+     },
+     "title": "Jitter",
+     "type": "object"
+    }
+   },
+   "required": [
+    "audio_in_us",
+    "control_in_us",
+    "control_out_us",
+    "jitter"
+   ],
+   "title": "Link",
+   "type": "object"
+  },
+  "Media": {
+   "additionalProperties": false,
+   "properties": {
+    "items": {
+     "patternProperties": {
+      "^[A-Za-z0-9][A-Za-z0-9_.:\\-]{0,95}$": {
+       "$ref": "#/$defs/Item"
+      }
+     },
+     "title": "Items",
+     "type": "object"
+    },
+    "recipe": {
+     "const": "agentsim-ramp-v1",
+     "title": "Recipe",
+     "type": "string"
+    },
+    "speakers": {
+     "patternProperties": {
+      "^[A-Za-z0-9][A-Za-z0-9_.:\\-]{0,95}$": {
+       "$ref": "#/$defs/Speaker"
+      }
+     },
+     "title": "Speakers",
+     "type": "object"
+    },
+    "utterances": {
+     "patternProperties": {
+      "^[A-Za-z0-9][A-Za-z0-9_.:\\-]{0,95}$": {
+       "$ref": "#/$defs/Utterance"
+      }
+     },
+     "title": "Utterances",
+     "type": "object"
+    }
+   },
+   "required": [
+    "recipe",
+    "items",
+    "speakers",
+    "utterances"
+   ],
+   "title": "Media",
+   "type": "object"
+  },
+  "Node": {
+   "additionalProperties": false,
+   "description": "One exogenous stimulus. ``parents`` lists ``[anchor, offset_us]`` pairs.",
+   "properties": {
+    "earliest_us": {
+     "maximum": 60000000,
+     "minimum": 0,
+     "title": "Earliest Us",
+     "type": "integer"
+    },
+    "epoch": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Epoch"
+    },
+    "key": {
+     "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:\\-]{0,95}$",
+     "title": "Key",
+     "type": "string"
+    },
+    "kind": {
+     "enum": [
+      "socket.open",
+      "socket.text",
+      "socket.drop",
+      "meeting.admit",
+      "speech.begin",
+      "speech.end",
+      "pcm.capture",
+      "model.audio",
+      "model.done",
+      "model.interrupt",
+      "model.recognize",
+      "model.tool",
+      "model.lost",
+      "fault.send_delay",
+      "fault.connect",
+      "fault.close",
+      "fault.ingest",
+      "fault.cancel"
+     ],
+     "title": "Kind",
+     "type": "string"
+    },
+    "latest_us": {
+     "anyOf": [
+      {
+       "maximum": 60000000,
+       "minimum": 0,
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Latest Us"
+    },
+    "parents": {
+     "items": {
+      "items": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "integer"
+        }
+       ]
+      },
+      "maxItems": 2,
+      "minItems": 2,
+      "type": "array"
+     },
+     "title": "Parents",
+     "type": "array"
+    },
+    "payload": {
+     "additionalProperties": true,
+     "title": "Payload",
+     "type": "object"
+    },
+    "required": {
+     "title": "Required",
+     "type": "boolean"
+    },
+    "stream": {
+     "anyOf": [
+      {
+       "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:\\-]{0,95}$",
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Stream"
+    },
+    "unit": {
+     "maxLength": 96,
+     "title": "Unit",
+     "type": "string"
+    }
+   },
+   "required": [
+    "key",
+    "kind",
+    "parents",
+    "stream",
+    "epoch",
+    "earliest_us",
+    "latest_us",
+    "payload",
+    "unit",
+    "required"
+   ],
+   "title": "Node",
+   "type": "object"
+  },
+  "PeerModel": {
+   "additionalProperties": false,
+   "properties": {
+    "clear_us": {
+     "maximum": 60000000,
+     "minimum": 0,
+     "title": "Clear Us",
+     "type": "integer"
+    },
+    "commit_us": {
+     "maximum": 60000000,
+     "minimum": 0,
+     "title": "Commit Us",
+     "type": "integer"
+    },
+    "on_disconnect": {
+     "enum": [
+      "retain",
+      "discard"
+     ],
+     "title": "On Disconnect",
+     "type": "string"
+    },
+    "start_buffer_us": {
+     "maximum": 60000000,
+     "minimum": 0,
+     "title": "Start Buffer Us",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "start_buffer_us",
+    "clear_us",
+    "commit_us",
+    "on_disconnect"
+   ],
+   "title": "PeerModel",
+   "type": "object"
+  },
+  "Settings": {
+   "additionalProperties": false,
+   "properties": {
+    "budgets": {
+     "$ref": "#/$defs/Budgets"
+    },
+    "chunk_ms": {
+     "maximum": 2000,
+     "minimum": 40,
+     "title": "Chunk Ms",
+     "type": "integer"
+    },
+    "finale": {
+     "$ref": "#/$defs/Finale"
+    },
+    "limits": {
+     "$ref": "#/$defs/Limits"
+    },
+    "link": {
+     "$ref": "#/$defs/Link"
+    },
+    "pace_ms": {
+     "maximum": 500,
+     "minimum": 0,
+     "title": "Pace Ms",
+     "type": "integer"
+    },
+    "peer": {
+     "$ref": "#/$defs/PeerModel"
+    },
+    "platform": {
+     "enum": [
+      "meet",
+      "zoom",
+      "teams",
+      "permissive"
+     ],
+     "title": "Platform",
+     "type": "string"
+    }
+   },
+   "required": [
+    "chunk_ms",
+    "pace_ms",
+    "platform",
+    "peer",
+    "link",
+    "finale",
+    "limits",
+    "budgets"
+   ],
+   "title": "Settings",
+   "type": "object"
+  },
+  "Speaker": {
+   "additionalProperties": false,
+   "properties": {
+    "band": {
+     "exclusiveMaximum": 15,
+     "minimum": 0,
+     "title": "Band",
+     "type": "integer"
+    },
+    "id": {
+     "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:\\-]{0,95}$",
+     "title": "Id",
+     "type": "string"
+    },
+    "name": {
+     "maxLength": 80,
+     "minLength": 1,
+     "title": "Name",
+     "type": "string"
+    },
+    "role": {
+     "enum": [
+      "human",
+      "self",
+      "configured"
+     ],
+     "title": "Role",
+     "type": "string"
+    }
+   },
+   "required": [
+    "band",
+    "id",
+    "name",
+    "role"
+   ],
+   "title": "Speaker",
+   "type": "object"
+  },
+  "Utterance": {
+   "additionalProperties": false,
+   "properties": {
+    "intent": {
+     "enum": [
+      "interrupt",
+      "backchannel",
+      "side",
+      "echo",
+      "turn"
+     ],
+     "title": "Intent",
+     "type": "string"
+    },
+    "speaker": {
+     "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:\\-]{0,95}$",
+     "title": "Speaker",
+     "type": "string"
+    },
+    "turn": {
+     "minimum": 0,
+     "title": "Turn",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "speaker",
+    "turn",
+    "intent"
+   ],
+   "title": "Utterance",
+   "type": "object"
+  }
+ },
+ "$id": "urn:agentsim:case:1",
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "additionalProperties": false,
+ "properties": {
+  "assertions": {
+   "$ref": "#/$defs/Assertions"
+  },
+  "case_id": {
+   "pattern": "^[0-9a-f]{12,64}$",
+   "title": "Case Id",
+   "type": "string"
+  },
+  "genome": {
+   "anyOf": [
+    {
+     "$ref": "#/$defs/Genome"
+    },
+    {
+     "type": "null"
+    }
+   ]
+  },
+  "graph": {
+   "items": {
+    "$ref": "#/$defs/Node"
+   },
+   "maxItems": 5000,
+   "minItems": 1,
+   "title": "Graph",
+   "type": "array"
+  },
+  "media": {
+   "$ref": "#/$defs/Media"
+  },
+  "notes": {
+   "items": {
+    "type": "string"
+   },
+   "title": "Notes",
+   "type": "array"
+  },
+  "profile": {
+   "enum": [
+    "B",
+    "B-lite",
+    "T"
+   ],
+   "title": "Profile",
+   "type": "string"
+  },
+  "scenario": {
+   "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:\\-]{0,95}$",
+   "title": "Scenario",
+   "type": "string"
+  },
+  "schema_version": {
+   "const": 1,
+   "title": "Schema Version",
+   "type": "integer"
+  },
+  "settings": {
+   "$ref": "#/$defs/Settings"
+  },
+  "stratum": {
+   "enum": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "diagnostic",
+    "control"
+   ],
+   "title": "Stratum",
+   "type": "string"
+  },
+  "tie_seed": {
+   "pattern": "^[0-9a-f]{32}$",
+   "title": "Tie Seed",
+   "type": "string"
+  },
+  "ties": {
+   "items": {
+    "minimum": 0,
+    "type": "integer"
+   },
+   "title": "Ties",
+   "type": "array"
+  }
+ },
+ "required": [
+  "schema_version",
+  "case_id",
+  "scenario",
+  "stratum",
+  "profile",
+  "settings",
+  "media",
+  "graph",
+  "ties",
+  "tie_seed",
+  "assertions",
+  "genome",
+  "notes"
+ ],
+ "title": "Case",
+ "type": "object"
+}

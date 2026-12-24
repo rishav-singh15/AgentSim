@@ -1,0 +1,20 @@
+# Six times the budget on the one group of scenarios that holds the rarest known failure.
+# Asks whether feedback pays off once a search runs for longer. Exploratory, and frozen.
+schema_version = 1
+
+[campaign]
+id = "deep"
+purpose = "exploratory: does the adaptive policy catch up on a rare failure with more budget?"
+kind = "upstream"
+arms = ["random", "swarm", "adaptive"]
+blocks = 20
+seed = 8401
+cpu_ms_per_cell = 30000
+frozen = true
+
+[campaign.strata]
+C = ["S14", "S18", "S21", "S23"]
+
+[analysis]
+seed = 8402
+primary_cpu_ms_per_cell = 30000

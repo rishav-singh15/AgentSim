@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "group": "tools",
+  "scenarios": [
+    {
+      "id": "S15", "title": "A tool call overlaps an interruption", "priority": "P1", "stratum": "D",
+      "basis": ["R", "V2"], "profiles": ["B"], "evidence": "local synthetic tool, real SDK tool path",
+      "expects": "Tool depth returns to zero and later replies are audible.",
+      "rules": ["R3-clear", "R3-stage", "R3-restart", "L3-recover", "I4-local"],
+      "goal": ["x_staged", "tool_active", "interrupt_noticed", "tool_finished", "fresh_reply_rendered"],
+      "features": ["extra_speaker", "jitter", "disconnect", "pacing", "delayed_model", "extra_tail"],
+      "params": {
+        "tool_after": {"kind": "choice", "values": [3, 8, 13], "default": 8, "tag": "block"},
+        "hold_us": {"kind": "choice", "values": [20000, 200000, 600000], "default": 200000, "tag": "timing"},
+        "finish_us": {"kind": "race", "low": -20000, "high": 20000, "marks": [-20000, -1000, 0, 1000, 20000], "default": 0, "tag": "timing"},
+        "calls": {"kind": "choice", "values": [1, 2], "default": 1, "tag": "block"}
+      }
+    },
+    {
+      "id": "S17", "title": "The same decision is executed again after a lost session", "priority": "P1", "stratum": "diagnostic",
+      "basis": ["M7", "V2"], "profiles": ["B"], "evidence": "challenge: the repeated decision is scripted",
+      "expects": "One decision commits one effect.",
+      "rules": ["I4-local"],
+      "goal": ["tool_finished", "provider_lost", "second_session"],
+      "features": [],
+      "params": {
+        "repeat": {"kind": "choice", "values": [0, 1], "default": 1, "tag": "profile"},
+        "hold_us": {"kind": "choice", "values": [0, 100000, 200000], "default": 100000, "tag": "timing"}
+      }
+    }
+  ]
+}

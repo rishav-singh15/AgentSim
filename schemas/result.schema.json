@@ -1,0 +1,87 @@
+{
+ "$id": "urn:agentsim:result:1",
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "additionalProperties": false,
+ "properties": {
+  "analysis_version": {
+   "title": "Analysis Version",
+   "type": "string"
+  },
+  "attempted": {
+   "minimum": 0,
+   "title": "Attempted",
+   "type": "integer"
+  },
+  "censored": {
+   "minimum": 0,
+   "title": "Censored",
+   "type": "integer"
+  },
+  "completed": {
+   "minimum": 0,
+   "title": "Completed",
+   "type": "integer"
+  },
+  "experiment_id": {
+   "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:\\-]{0,95}$",
+   "title": "Experiment Id",
+   "type": "string"
+  },
+  "family_registry_digest": {
+   "pattern": "^[0-9a-f]{12,64}$",
+   "title": "Family Registry Digest",
+   "type": "string"
+  },
+  "invalid_by_reason": {
+   "additionalProperties": {
+    "minimum": 0,
+    "type": "integer"
+   },
+   "title": "Invalid By Reason",
+   "type": "object"
+  },
+  "lanes": {
+   "items": {
+    "type": "string"
+   },
+   "title": "Lanes",
+   "type": "array"
+  },
+  "protocol_digest": {
+   "pattern": "^[0-9a-f]{12,64}$",
+   "title": "Protocol Digest",
+   "type": "string"
+  },
+  "raw_row_digest": {
+   "pattern": "^[0-9a-f]{12,64}$",
+   "title": "Raw Row Digest",
+   "type": "string"
+  },
+  "schema_version": {
+   "const": 1,
+   "title": "Schema Version",
+   "type": "integer"
+  },
+  "tables": {
+   "additionalProperties": true,
+   "title": "Tables",
+   "type": "object"
+  }
+ },
+ "required": [
+  "schema_version",
+  "experiment_id",
+  "protocol_digest",
+  "lanes",
+  "attempted",
+  "completed",
+  "censored",
+  "invalid_by_reason",
+  "family_registry_digest",
+  "analysis_version",
+  "raw_row_digest",
+  "tables"
+ ],
+ "title": "ResultBundle",
+ "type": "object"
+}

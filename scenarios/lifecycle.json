@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "group": "lifecycle",
+  "scenarios": [
+    {
+      "id": "S09", "title": "The control socket is slow", "priority": "P0", "stratum": "B",
+      "basis": ["M7", "A4"], "profiles": ["B"], "evidence": "scripted transport delay",
+      "expects": "Local blocking and delivery delay are reported separately.",
+      "rules": ["R3-clear", "R3-stage", "R3-yield", "R3-restart"],
+      "goal": ["x_rendered", "send_blocked", "interrupt_noticed", "clear_sent"],
+      "features": ["extra_speaker", "extra_tool", "disconnect", "pacing", "extra_tail"],
+      "params": {
+        "cut_us": {"kind": "race", "low": 0, "high": 600000, "marks": [1000, 20000, 100000], "default": 100000, "tag": "timing"},
+        "slow_command": {"kind": "choice", "values": ["any", "sendaudio", "interrupt"], "default": "sendaudio", "tag": "fault"},
+        "slow_nth": {"kind": "choice", "values": [1, 2, 3], "default": 2, "tag": "fault"},
+        "slow_us": {"kind": "range", "low": 10000, "high": 500000, "step": 10000, "default": 200000, "tag": "fault"},
+        "slow_mode": {"kind": "choice", "values": ["return", "deliver", "both"], "default": "return", "tag": "fault"}
+      }
+    },
+    {
+      "id": "S10", "title": "Jitter and stalls on every leg", "priority": "P1", "stratum": "B",
+      "basis": ["A4"], "profiles": ["B"], "evidence": "scripted transport delay",
+      "expects": "Per-stream order holds and delays are attributed to a leg.",
+      "rules": ["R3-clear", "R3-stage", "R3-yield", "R3-restart"],
+      "goal": ["x_rendered", "interrupt_noticed", "clear_sent", "fresh_reply_rendered"],
+      "features": ["extra_speaker", "extra_tool", "second_interruption", "disconnect", "pacing", "extra_tail"],
+      "params": {
+        "cut_us": {"kind": "race", "low": 0, "high": 600000, "marks": [1000, 20000, 100000], "default": 100000, "tag": "timing"},
+        "jit_us": {"kind": "choice", "values": [10000, 50000, 100000], "default": 50000, "tag": "fault"},
+        "stall_us": {"kind": "choice", "values": [0, 200000, 500000], "default": 200000, "tag": "fault"},
+        "jit_seed": {"kind": "choice", "values": [0, 1, 2, 3, 4, 5, 6, 7], "default": 0, "tag": "fault"}
+      }
+    },
+    {
+      "id": "S12", "title": "Control drops within 10 ms of the interruption", "priority": "P0", "stratum": "B",
+      "basis": ["M6", "M7"], "profiles": ["B"], "evidence": "what the platform keeps playing after a drop is an assumption",
+      "expects": "A clear that could not be sent is never counted as sent.",
+      "rules": ["R3-clear", "R3-stage", "R3-yield", "R3-restart"],
+      "goal": ["x_rendered", "control_lost", "interrupt_noticed", "reconnected"],
+      "features": ["extra_speaker", "jitter", "extra_tool", "pacing", "extra_tail"],
+      "params": {
+        "drop_us": {"kind": "race", "low": -10000, "high": 10000, "marks": [-10000, -1000, 0, 1000, 10000], "default": -1000, "tag": "fault"},
+        "cut_us": {"kind": "race", "low": 0, "high": 600000, "marks": [1000, 20000, 100000], "default": 100000, "tag": "timing"},
+        "reconnect_us": {"kind": "range", "low": 20000, "high": 1000000, "step": 10000, "default": 200000, "tag": "fault"},
+        "keeps": {"kind": "choice", "values": ["retain", "discard"], "default": "retain", "tag": "profile"},
+        "in_flight": {"kind": "choice", "values": ["deliver", "lose"], "default": "deliver", "tag": "fault"}
+      }
+    },
+    {
+      "id": "S13", "title": "Control reconnects with reply audio still staged", "priority": "P0", "stratum": "B",
+      "basis": ["R", "M6"], "profiles": ["B"], "evidence": "control reconnect timing is an assumption",
+      "expects": "After the reconnect, the next reply starts clean.",
+      "rules": ["R3-clear", "R3-stage", "R3-restart", "L3-recover"],
+      "goal": ["x_staged", "control_lost", "notice_while_absent", "reconnected", "fresh_reply_rendered"],
+      "features": ["extra_speaker", "jitter", "extra_tool", "pacing", "extra_tail"],
+      "params": {
+        "stage_samples": {"kind": "choice", "values": [480, 2400, 4800, 5759], "default": 2400, "tag": "block"},
+        "drop_after_us": {"kind": "race", "low": 0, "high": 60000, "marks": [0, 1000, 10000, 20000], "default": 10000, "tag": "fault"},
+        "ending": {"kind": "choice", "values": ["interrupted", "finished"], "default": "interrupted", "tag": "profile"},
+        "notice_after_us": {"kind": "race", "low": -30000, "high": 100000, "marks": [-20000, -1000, 0, 1000, 20000], "default": 20000, "tag": "timing"},
+        "reconnect_us": {"kind": "range", "low": 20000, "high": 1000000, "step": 10000, "default": 200000, "tag": "fault"}
+      }
+    },
+    {
+      "id": "S14", "title": "Both channels end while the reply is still being generated", "priority": "P0", "stratum": "C",
+      "basis": ["R", "S"], "profiles": ["B"], "evidence": "real teardown code on a scripted connection",
+      "expects": "Every session that was entered is left once, and nothing it owned stays behind.",
+      "rules": ["L1-context", "L1-task", "L2-stale-send", "L2-registry"],
+      "goal": ["x_staged", "both_dropped", "slow_close", "second_session"],
+      "features": ["extra_speaker", "jitter", "extra_tool", "pacing", "extra_tail"],
+      "params": {
+        "end_at_us": {"kind": "range", "low": 0, "high": 800000, "step": 1000, "default": 250000, "tag": "timing"},
+        "end_order": {"kind": "choice", "values": ["control_first", "audio_first"], "default": "control_first", "tag": "fault"},
+        "end_gap_us": {"kind": "race", "low": 0, "high": 100000, "marks": [0, 1, 1000, 10000, 20000], "default": 0, "tag": "timing"},
+        "close_us": {"kind": "choice", "values": [0, 1000, 50000, 200000], "default": 50000, "tag": "fault"},
+        "provider_end": {"kind": "choice", "values": ["none", "before", "after"], "default": "none", "tag": "fault"},
+        "reopen_us": {"kind": "choice", "values": [-1, 0, 10000, 100000, 300000], "default": 10000, "tag": "fault"}
+      }
+    },
+    {
+      "id": "S18", "title": "One owned task is cancelled while it waits", "priority": "P0", "stratum": "C",
+      "basis": ["A1", "R"], "profiles": ["B"], "evidence": "challenge: nothing documented cancels these tasks except shutdown",
+      "expects": "Cancellation runs the same clean-up as a normal end.",
+      "rules": ["L1-context", "L1-task", "L2-registry", "L2-stale-send", "L3-recover"],
+      "goal": ["task_cancelled", "second_session"],
+      "features": ["jitter", "extra_tail"],
+      "params": {
+        "where": {"kind": "choice", "values": ["bind", "send", "pace", "receive_control", "receive_audio", "exit", "queue"], "default": "receive_audio", "tag": "fault"},
+        "cancel_us": {"kind": "race", "low": 0, "high": 40000, "marks": [0, 1, 1000, 10000, 20000], "default": 1000, "tag": "timing"}
+      }
+    },
+    {
+      "id": "S21", "title": "The provider connection dies and a new session starts", "priority": "P1", "stratum": "C",
+      "basis": ["R", "S"], "profiles": ["B"], "evidence": "real exception types, scripted timing",
+      "expects": "The old session's leftovers cannot reach or close the new one.",
+      "rules": ["L1-context", "L1-task", "L2-stale-send", "L2-wrong-close", "L2-registry", "L3-recover", "L3-listen"],
+      "goal": ["provider_lost", "second_session", "backlog", "fresh_reply_rendered"],
+      "features": ["extra_speaker", "jitter", "extra_tool", "pacing", "extra_tail"],
+      "params": {
+        "failure": {"kind": "choice", "values": ["closed_ok", "no_close_frame", "not_connected", "other", "lost_ok", "lost_away", "lost_error"], "default": "closed_ok", "tag": "fault"},
+        "fail_us": {"kind": "range", "low": 0, "high": 600000, "step": 1000, "default": 200000, "tag": "timing"},
+        "chunk_ms": {"kind": "choice", "values": [40, 80, 240], "default": 80, "tag": "block"},
+        "delta_samples": {"kind": "choice", "values": [480, 1440, 6000], "default": 1440, "tag": "block"},
+        "close_us": {"kind": "choice", "values": [0, 1000, 50000, 200000], "default": 0, "tag": "fault"}
+      }
+    },
+    {
+      "id": "S23", "title": "The session fails to start once, then the peer comes back", "priority": "P0", "stratum": "C",
+      "basis": ["R"], "profiles": ["B"], "evidence": "real exception types; added to the original catalog, see experiments/protocol.md",
+      "expects": "A failed start leaves no socket registered, so a later connection works.",
+      "rules": ["L2-registry", "L1-context", "L1-task", "L3-recover"],
+      "goal": ["start_failed", "peer_returned", "second_session"],
+      "features": ["jitter", "extra_tail"],
+      "params": {
+        "error": {"kind": "choice", "values": ["refused", "timeout", "rejected"], "default": "refused", "tag": "fault"},
+        "connect_us": {"kind": "choice", "values": [0, 5000, 50000, 300000], "default": 5000, "tag": "fault"},
+        "retry_us": {"kind": "range", "low": 10000, "high": 500000, "step": 10000, "default": 100000, "tag": "fault"},
+        "open_order": {"kind": "choice", "values": ["control_first", "audio_first", "tie"], "default": "control_first", "tag": "profile"}
+      }
+    }
+  ]
+}

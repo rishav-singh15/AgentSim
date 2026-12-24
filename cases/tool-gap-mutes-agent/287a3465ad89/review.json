@@ -1,0 +1,63 @@
+{
+ "clean_twin": {
+  "changed": {},
+  "family_still_seen": false,
+  "means": "the control socket never disconnects",
+  "removed": [
+   "drop.c1",
+   "open.c2",
+   "ready.c2"
+  ]
+ },
+ "cold_replays": {
+  "minimal": 3,
+  "original": 3
+ },
+ "conclusion": "adjudicated",
+ "doubts": "Needs a tool call and a control disconnect that covers its end.",
+ "family": "tool-gap-mutes-agent",
+ "genome": {
+  "features": [
+   "disconnect",
+   "extra_tail",
+   "extra_tool"
+  ],
+  "params": {
+   "chunk_ms": 40,
+   "gap_at_us": 352000,
+   "gap_in_flight": "lose",
+   "gap_us": 530000,
+   "tail_samples": 1,
+   "threshold": 1,
+   "tool_at_us": 293000,
+   "tool_hold_us": 600000
+  },
+  "scenario": "S04",
+  "tie_seed": "f442f342a194e0f77ed8fdae1545bcca",
+  "ties": []
+ },
+ "lane": "upstream",
+ "located": [
+  "app/realtime/pipeline.py:316-322",
+  "app/realtime/pipeline.py:340-351"
+ ],
+ "origin": "random cases with development seeds, before any reported campaign",
+ "reduction": {
+  "minimal_events": 12,
+  "one_minimal": true,
+  "original_events": 62,
+  "removable_left": 6,
+  "stopped_early": false,
+  "tests": 232,
+  "unresolved_deletions": [],
+  "unresolved_tests": 0
+ },
+ "repair": "P1",
+ "repair_adds": [
+  "L3-recover@1|never-heard|staged-never-sent|new-reply|lost|bridge|"
+ ],
+ "repair_removes_it": true,
+ "reviewer": "One reviewer: the implementing agent. Not reviewed by MeetStream, and not independent of the harness.",
+ "schema_version": 1,
+ "signature": "L3-recover@1|never-heard|tool-depth-stuck|new-reply|lost|bridge|"
+}

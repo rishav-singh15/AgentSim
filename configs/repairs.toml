@@ -1,0 +1,42 @@
+# The same random cases on the unmodified bridge and with the four repairs switched on. A
+# family whose cause is understood should vanish, and nothing new should take its place.
+schema_version = 1
+
+[sweep]
+id = "repairs"
+purpose = "counterfactual check of the reviewed causes"
+
+[[sweep.parts]]
+name = "all-repairs"
+kind = "paired"
+cases = 6000
+seed = 9301
+lane = "repair:all"
+
+[[sweep.parts]]
+name = "keep-the-books"
+kind = "paired"
+cases = 2000
+seed = 9302
+lane = "repair:P1"
+
+[[sweep.parts]]
+name = "release-the-socket"
+kind = "paired"
+cases = 2000
+seed = 9303
+lane = "repair:P2"
+
+[[sweep.parts]]
+name = "stop-the-pump"
+kind = "paired"
+cases = 2000
+seed = 9304
+lane = "repair:P3"
+
+[[sweep.parts]]
+name = "know-a-closed-connection"
+kind = "paired"
+cases = 2000
+seed = 9305
+lane = "repair:P4"

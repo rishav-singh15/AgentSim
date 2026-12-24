@@ -1,0 +1,8 @@
+{"case_id": "475881ae23b34c45326b41d6", "events": 6, "step": 1, "what": "removed turns and faults"}
+{"case_id": "d7d680da94eb9e7ef2784cad", "events": 6, "step": 2, "what": "pace_ms back to default"}
+{"case_id": "439a62213b626d9f17ca37aa", "events": 6, "step": 3, "what": "link back to default"}
+{"case_id": "59b85f2ccd71098af5f12c62", "events": 6, "step": 4, "what": "first legal order at every tie"}
+{"case_id": "71234bcdbc25978e52651d33", "events": 6, "step": 5, "what": "smaller start in open.a1"}
+{"case_id": "b7f64f6baac3888cbc84fe5f", "events": 6, "step": 6, "what": "smaller start in admit"}
+{"case_id": "dda89203ecffc77ed24507bb", "events": 6, "step": 7, "what": "smaller wait in u1.begin"}
+{"report": {"cold_confirmations": {"minimal": 3, "original": 3}, "cpu_seconds": 0.12, "minimal_events": 6, "one_minimal": true, "original_events": 115, "removable_left": 0, "signature": "L1-task@1|stranded-pump|last-channel-gone|pump|waiting-on-closed-queue|bridge|", "stopped_early": false, "tests": 8, "unresolved_deletions": [], "unresolved_tests": 0}}

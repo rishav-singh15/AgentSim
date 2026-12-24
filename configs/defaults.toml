@@ -1,0 +1,40 @@
+# Design settings, not measurements. The compiler uses the same values; a test holds them equal.
+schema_version = 1
+
+[settings]
+chunk_ms = 240            # MEETSTREAM_OUT_AUDIO_CHUNK_MS default in the pinned bridge
+pace_ms = 0               # MEETSTREAM_SENDAUDIO_PACE_MS default
+platform = "meet"
+
+[settings.peer]
+start_buffer_us = 0
+clear_us = 0
+commit_us = 0
+on_disconnect = "retain"  # undocumented: both choices are tested
+
+[settings.link]
+audio_in_us = 20000
+control_in_us = 20000
+control_out_us = 20000
+
+[settings.link.jitter]
+
+[settings.finale]
+order = "control_first"
+gap_us = 0
+settle_us = 100000
+
+[settings.limits]
+virtual_us = 10000000
+drain_us = 3000000
+records = 50000
+turns = 10000
+
+[settings.budgets]
+yield_us = 250000         # study choice; MeetStream publishes no number
+reaction_us = 100000      # study choice
+recover_us = 1000000      # study choice
+epsilon_us = 1000
+
+[worker]
+wall_timeout_s = 30.0

@@ -1,0 +1,6 @@
+{"case_id": "7df23a293a596b0e71c8a9d6", "events": 7, "step": 1, "what": "removed turns and faults"}
+{"case_id": "8ec6d4bed72961124cc3f237", "events": 7, "step": 2, "what": "first legal order at every tie"}
+{"case_id": "d52e32906c4ccd9b113b24c1", "events": 7, "step": 3, "what": "smaller delay_us in start_fault"}
+{"case_id": "97ace6242bee0f71e8ff88d9", "events": 7, "step": 4, "what": "smaller start in admit"}
+{"case_id": "c451b2d510512f9a1d1a5316", "events": 7, "step": 5, "what": "smaller wait in drop.c1"}
+{"report": {"cold_confirmations": {"minimal": 3, "original": 3}, "cpu_seconds": 0.07, "minimal_events": 7, "one_minimal": true, "original_events": 49, "removable_left": 0, "signature": "L2-registry@1|dead-socket-registered|session-start-failed|control-registry|handler-ended|bridge|", "stopped_early": false, "tests": 6, "unresolved_deletions": [], "unresolved_tests": 0}}

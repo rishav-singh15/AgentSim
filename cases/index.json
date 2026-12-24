@@ -1,0 +1,574 @@
+{
+ "schema_version": 1,
+ "bridge_sha": "f6a2f9426764c1ea5308818ac59e9b9148362044",
+ "reviewer": "One reviewer: the implementing agent. Not reviewed by MeetStream, and not independent of the harness.",
+ "how": "Each counted family was located in the source, reproduced from a cold start, reduced, compared with a twin that lacks the trigger, and removed by one repair. One family has no twin: every session that ends shows it.",
+ "families": [
+  {
+   "id": "closed-session-not-recognised",
+   "title": "Some provider hang-ups leave the agent deaf for the rest of the call",
+   "stage": "adjudicated",
+   "counted": true,
+   "repair": "P4",
+   "patterns": [
+    {
+     "rule": "L3-listen",
+     "clause": "speech-lost",
+     "trigger": [
+      "hang-up-not-recognised-away",
+      "hang-up-not-recognised-error"
+     ]
+    }
+   ],
+   "mechanism": "After a failed send the bridge searches the error text for three phrases to decide whether the session is dead. A hang-up with close code 1001 contains none of them, and the SDK's reader ends silently for that code, so the closed session stays registered and all later speech is sent into it. For other codes the SDK raises an exception that the pump turns into a reset, unless the pump is busy with paced audio at that moment.",
+   "where": [
+    "app/realtime/pipeline.py:225-236",
+    "app/realtime/pipeline.py:78-79",
+    "app/realtime/pipeline.py:258-261"
+   ],
+   "basis": "The log line at that point says the session will be reset (app/realtime/pipeline.py:231); it is not.",
+   "effect": "No participant is heard again until both sockets disconnect.",
+   "control": "The same hang-up with code 1000 is replaced by a new session. So is code 1001 with repair P4.",
+   "limits": "OpenAI documents a 60-minute session limit but not the close code it uses, so whether this happens at that limit is not established. Also reproduced with the SDK's real websocket client against a local server.",
+   "cases": [
+    {
+     "path": "closed-session-not-recognised/9e77ae6125e7"
+    }
+   ]
+  },
+  {
+   "id": "failed-start-locks-channel",
+   "title": "One failed session start locks the bot out of that channel",
+   "stage": "adjudicated",
+   "counted": true,
+   "repair": "P2",
+   "patterns": [
+    {
+     "rule": "L2-registry",
+     "clause": "dead-socket-registered",
+     "trigger": "session-start-failed"
+    }
+   ],
+   "mechanism": "A socket is registered before the model session is started. If the start raises, the handler ends without knowing its bot id, so its clean-up leaves the registration in place. Nobody reads that socket any more, its state stays 'connected', and every reconnect is refused with close code 1008.",
+   "where": [
+    "app/realtime/pipeline.py:175-188",
+    "app/realtime/pipeline.py:198-203",
+    "app/meetstream/ws_handlers.py:47-50",
+    "app/meetstream/ws_handlers.py:68-70"
+   ],
+   "basis": "The registration rule promises that a reconnect is accepted once the old socket is gone (app/realtime/pipeline.py:168-174).",
+   "effect": "One provider hiccup at the start of a call and the agent cannot be reached on that channel again until the server restarts.",
+   "control": "The same retry after a successful start is accepted. So is the retry after a failed start with repair P2.",
+   "limits": "Needs the model connection to fail once at the start. Also reproduced on a real server over loopback.",
+   "cases": [
+    {
+     "path": "failed-start-locks-channel/7a973c2c553d"
+    }
+   ]
+  },
+  {
+   "id": "tool-gap-mutes-agent",
+   "title": "A tool call that ends during a control disconnect mutes the agent",
+   "stage": "adjudicated",
+   "counted": true,
+   "repair": "P1",
+   "patterns": [
+    {
+     "rule": "L3-recover",
+     "clause": "never-heard",
+     "trigger": "tool-depth-stuck"
+    }
+   ],
+   "mechanism": "A per-bot counter goes up when a tool starts and down when it ends, and audio is discarded while it is above zero. Both updates happen only while a control socket is connected. If the end falls into a gap, the counter never comes down and every later reply of that session is discarded.",
+   "where": [
+    "app/realtime/pipeline.py:316-322",
+    "app/realtime/pipeline.py:340-351"
+   ],
+   "basis": "The counter is documented as covering the tool call itself (app/realtime/pipeline.py:68).",
+   "effect": "Silence until both sockets disconnect.",
+   "control": "The same case without the disconnect is clean. So is the same case with repair P1.",
+   "limits": "Needs a tool call and a control disconnect that covers its end.",
+   "cases": [
+    {
+     "path": "tool-gap-mutes-agent/287a3465ad89"
+    }
+   ]
+  },
+  {
+   "id": "staged-audio-survives-gap",
+   "title": "Audio staged before a control disconnect is spoken into the next reply",
+   "stage": "adjudicated",
+   "counted": true,
+   "repair": "P1",
+   "patterns": [
+    {
+     "rule": "R3-stage",
+     "clause": "surviving-tail",
+     "trigger": [
+      "interrupt-while-disconnected",
+      "end-while-disconnected"
+     ]
+    }
+   ],
+   "mechanism": "The pump looks after its staging buffer only while a control socket is connected. When a reply is interrupted, or simply ends, during a gap, that step is skipped and up to one block of the old reply stays staged. After the reconnect it is joined to the front of the next reply and sent.",
+   "where": [
+    "app/realtime/pipeline.py:315-316",
+    "app/realtime/pipeline.py:326-336"
+   ],
+   "basis": "The bridge's own comment on the tool path says staged audio must not run into the next utterance (app/realtime/pipeline.py:338-339).",
+   "effect": "The next reply starts with up to 240 ms of the previous one at the default block size.",
+   "control": "The same case without the disconnect is clean. So is the same case with repair P1.",
+   "limits": "Needs a control disconnect while a reply is being generated. How often that happens in calls is unknown.",
+   "cases": [
+    {
+     "path": "staged-audio-survives-gap/cb81f97b1810"
+    }
+   ]
+  },
+  {
+   "id": "old-pump-speaks-after-close",
+   "title": "The pump of a closed session keeps sending its queued audio",
+   "stage": "adjudicated",
+   "counted": true,
+   "repair": "P3",
+   "patterns": [
+    {
+     "rule": "L2-stale-send",
+     "trigger": "old-pump-still-sending"
+    }
+   ],
+   "mechanism": "Closing a session does not stop the task that forwards its events. Whatever is already queued there is still sent on the current control socket, also after a new session has started.",
+   "where": [
+    "app/realtime/pipeline.py:142-154",
+    "app/realtime/pipeline.py:284-336"
+   ],
+   "basis": "The generation counter exists so that an old pump cannot disturb a newer session, but it guards only the clean-up (app/realtime/pipeline.py:63-64, 371-375).",
+   "effect": "Words from the abandoned reply are heard after the session was replaced.",
+   "control": "The same case without the hang-up is clean. So is the same case with repair P3.",
+   "limits": "Needs events waiting in the queue: optional pacing, or a slow control socket.",
+   "cases": [
+    {
+     "path": "old-pump-speaks-after-close/bd5989356f66"
+    }
+   ]
+  },
+  {
+   "id": "next-session-inherits-audio",
+   "title": "Audio staged while a session is closing is sent by the next one",
+   "stage": "adjudicated",
+   "counted": true,
+   "repair": "P3",
+   "patterns": [
+    {
+     "rule": "L2-stale-send",
+     "trigger": "buffer-inherited-by-next-session"
+    }
+   ],
+   "mechanism": "Closing clears the staging buffer first and then waits for the provider connection to close. The old pump is still running during that wait and stages more audio, which the next session for the same bot sends.",
+   "where": [
+    "app/realtime/pipeline.py:142-153"
+   ],
+   "basis": "Closing is meant to forget the bot's staged audio (app/realtime/pipeline.py:145).",
+   "effect": "A new session opens with the tail of the old one.",
+   "control": "The same case with an instant provider close is clean. So is the same case with repair P3.",
+   "limits": "Needs pacing, a slow provider close and a quick reconnect together. Rare in random search.",
+   "cases": [
+    {
+     "path": "next-session-inherits-audio/ad8f51dafca5"
+    }
+   ]
+  },
+  {
+   "id": "pump-outlives-session",
+   "title": "Every ended session leaves its event pump waiting forever",
+   "stage": "adjudicated",
+   "counted": true,
+   "repair": "P3",
+   "patterns": [
+    {
+     "rule": "L1-task",
+     "clause": "stranded-pump"
+    }
+   ],
+   "mechanism": "The pump waits on the SDK session's queue. In the pinned SDK, closing the session does not end that wait, and the bridge does not cancel the task. One task and one session object remain for every session that ends.",
+   "where": [
+    "app/realtime/pipeline.py:93",
+    "app/realtime/pipeline.py:142-154",
+    "app/realtime/pipeline.py:288"
+   ],
+   "basis": "The pump's clean-up comment assumes that it exits when the realtime stream ends (app/realtime/pipeline.py:371-373).",
+   "effect": "Memory grows with every call. Nothing audible.",
+   "control": "Every session that ends does this, so no variation of the script is clean. The same case with repair P3 is.",
+   "limits": "The wait was fixed in the SDK in 0.17.1; the bridge pins 0.2.11.",
+   "cases": [
+    {
+     "path": "pump-outlives-session/a4a00cdcef5f"
+    }
+   ]
+  },
+  {
+   "id": "no-resume-on-gated-platforms",
+   "title": "On Zoom and Teams the agent is never heard again after an interruption or a tool call",
+   "stage": "modelled",
+   "counted": false,
+   "repair": null,
+   "patterns": [
+    {
+     "rule": "L3-recover",
+     "trigger": "held-without-resume"
+    }
+   ],
+   "mechanism": "MeetStream's guide says that after an interrupt command Zoom and Teams hold audio until resume_audio is sent. The bridge sends interrupt when speech is detected and whenever a tool starts, and never sends resume_audio.",
+   "where": [
+    "app/realtime/pipeline.py:334-343",
+    "app/meetstream/outbound.py:77-85"
+   ],
+   "basis": "MeetStream's bridge guide, read on 23 December 2026.",
+   "effect": "If the platform behaves as documented, permanent silence after the first interruption.",
+   "why_not_counted": "It follows from documentation, not from a run against the platform. It may be the first thing worth checking in a real call.",
+   "limits": "The hold is modelled from the documentation."
+  },
+  {
+   "id": "frames-04-ignored",
+   "title": "The documented 0x04 audio frames are ignored",
+   "stage": "modelled",
+   "counted": false,
+   "repair": null,
+   "patterns": [
+    {
+     "rule": "C-format"
+    }
+   ],
+   "mechanism": "The decoder accepts type 0x01 and an older JSON form. The guide also describes type 0x04 with a rate field; those frames are dropped without a log line.",
+   "where": [
+    "app/meetstream/audio.py"
+   ],
+   "basis": "MeetStream's bridge guide, read on 23 December 2026.",
+   "effect": "Participants whose audio arrives as 0x04 are not heard.",
+   "why_not_counted": "A known format gap, and which platform sends which frame was not checked in a call.",
+   "limits": "Depends on the platform."
+  },
+  {
+   "id": "name-filter-substring",
+   "title": "People whose names contain 'ai' or 'bot' are ignored",
+   "stage": "local-observation",
+   "counted": false,
+   "repair": null,
+   "patterns": [
+    {
+     "rule": "C-identity",
+     "clause": "person-ignored"
+    },
+    {
+     "rule": "R3-yield",
+     "trigger": "not-heard"
+    }
+   ],
+   "mechanism": "Speakers are ignored when their name contains one of four default keywords, matched anywhere in the name. 'Priya Nair', 'Aisha' and 'Abbott' all match.",
+   "where": [
+    "app/meetstream/config.py:22-26",
+    "app/meetstream/audio.py"
+   ],
+   "basis": "Default configuration.",
+   "effect": "The agent never hears them, and nothing in the log says why.",
+   "why_not_counted": "A configuration default, not an interruption or lifecycle failure.",
+   "limits": "Can be changed with AGENT_SPEAKER_KEYWORDS."
+  },
+  {
+   "id": "clear-waits-behind-paced-audio",
+   "title": "With pacing on, an interruption waits its turn behind queued audio",
+   "stage": "modelled",
+   "counted": false,
+   "repair": null,
+   "patterns": [
+    {
+     "rule": "R3-clear",
+     "clause": "late-clear",
+     "transition": "queued-behind-audio",
+     "category": "bridge"
+    },
+    {
+     "rule": "R3-yield",
+     "trigger": "queued-behind-audio"
+    },
+    {
+     "rule": "L3-recover",
+     "trigger": [
+      "backlog",
+      "queued-behind-audio"
+     ]
+    }
+   ],
+   "mechanism": "One task both sends paced audio and handles interruptions, so an interruption is handled only after everything queued before it.",
+   "where": [
+    "app/realtime/pipeline.py:101-119",
+    "app/realtime/pipeline.py:288"
+   ],
+   "basis": "The study's own time budgets; MeetStream publishes none.",
+   "effect": "The agent talks over the participant for as long as the backlog lasts.",
+   "why_not_counted": "Pacing is off by default, and the limits are this study's choice.",
+   "limits": "Measured separately in the pacing sweep."
+  },
+  {
+   "id": "hang-up-logged-as-error",
+   "title": "A normal hang-up is logged as an error",
+   "stage": "local-observation",
+   "counted": false,
+   "repair": null,
+   "patterns": [
+    {
+     "rule": "L5-cause"
+    }
+   ],
+   "mechanism": "The audio loop does not check for the disconnect message, calls receive once more and logs the resulting exception as an error.",
+   "where": [
+    "app/meetstream/ws_handlers.py:80-83",
+    "app/meetstream/ws_handlers.py:121-122"
+   ],
+   "basis": "Observed in nearly every run.",
+   "effect": "Error logs for every ordinary call end.",
+   "why_not_counted": "It affects logs, not the call.",
+   "limits": ""
+  },
+  {
+   "id": "reply-before-admission",
+   "title": "Audio generated before the bot is admitted is lost",
+   "stage": "modelled",
+   "counted": false,
+   "repair": null,
+   "patterns": [
+    {
+     "rule": "C-admission"
+    },
+    {
+     "rule": "L3-recover",
+     "trigger": "before-admission"
+    }
+   ],
+   "mechanism": "The bridge sends audio as soon as the control socket is bound and does not wait for meeting_ready.",
+   "where": [
+    "app/realtime/pipeline.py:320-324"
+   ],
+   "basis": "MeetStream's guide: commands before meeting_ready are dropped on Meet.",
+   "effect": "The first words of an early greeting may be missing.",
+   "why_not_counted": "Documented platform behaviour, not checked in a call.",
+   "limits": ""
+  },
+  {
+   "id": "history-over-retention",
+   "title": "The provider is asked to keep more of a reply than was played",
+   "stage": "modelled",
+   "counted": false,
+   "repair": null,
+   "patterns": [
+    {
+     "rule": "R3-history"
+    }
+   ],
+   "mechanism": "The SDK estimates playback from the moment it received audio. The bridge adds batching and delivery time, so the estimate runs ahead.",
+   "where": [
+    "SDK agents/realtime/openai_realtime.py"
+   ],
+   "basis": "Profile T against modelled playback.",
+   "effect": "The model believes the participant heard slightly more than they did.",
+   "why_not_counted": "An estimate compared with a model of playback.",
+   "limits": ""
+  },
+  {
+   "id": "clear-unreachable-in-gap",
+   "title": "No clear can be sent while control is disconnected",
+   "stage": "modelled",
+   "counted": false,
+   "repair": null,
+   "patterns": [
+    {
+     "rule": "R3-yield",
+     "trigger": "clear-unreachable"
+    }
+   ],
+   "mechanism": "Audio already queued at the platform keeps playing if the platform keeps its queue during a disconnect.",
+   "where": [
+    "app/realtime/pipeline.py:315-316"
+   ],
+   "basis": "Undocumented platform behaviour.",
+   "effect": "Up to the queued audio plays over the participant.",
+   "why_not_counted": "Depends on what the platform does with its queue, which is not documented.",
+   "limits": ""
+  },
+  {
+   "id": "reconnect-before-old-socket-closes",
+   "title": "A reconnect is refused while the old socket still looks open",
+   "stage": "modelled",
+   "counted": false,
+   "repair": null,
+   "patterns": [
+    {
+     "rule": "L3-recover",
+     "trigger": "reconnect-refused-while-old-socket-lingers"
+    }
+   ],
+   "mechanism": "A second socket is refused until the first is known to be dead.",
+   "where": [
+    "app/realtime/pipeline.py:167-180"
+   ],
+   "basis": "Deliberate: the bridge documents this protection.",
+   "effect": "Silence until the old socket times out.",
+   "why_not_counted": "Documented design.",
+   "limits": ""
+  },
+  {
+   "id": "cancelled-while-binding-or-closing",
+   "title": "Cancelling a handler while it starts or closes a session leaves it half done",
+   "stage": "challenge",
+   "counted": false,
+   "repair": "P2",
+   "patterns": [
+    {
+     "rule": "L2-registry",
+     "trigger": "cancelled-while-binding"
+    },
+    {
+     "rule": "L1-context"
+    },
+    {
+     "rule": "L3-recover",
+     "trigger": "session-not-listening"
+    }
+   ],
+   "mechanism": "Registration and clean-up are not protected against cancellation.",
+   "where": [
+    "app/realtime/pipeline.py:142-154",
+    "app/realtime/pipeline.py:182-188"
+   ],
+   "basis": "None: nothing documented cancels these tasks except a server shutdown.",
+   "effect": "",
+   "why_not_counted": "The trigger is not known to occur.",
+   "limits": "Repair P2 covers the binding half."
+  },
+  {
+   "id": "late-chunks-forwarded",
+   "title": "Audio of an interrupted reply that arrives late is still sent",
+   "stage": "challenge",
+   "counted": false,
+   "repair": null,
+   "patterns": [
+    {
+     "rule": "R3-restart",
+     "trigger": "late-chunk"
+    }
+   ],
+   "mechanism": "The bridge does not remember which reply was interrupted.",
+   "where": [
+    "app/realtime/pipeline.py:320-324"
+   ],
+   "basis": "Whether the provider can send such chunks is not documented. The SDK added its own guard in 0.19.3.",
+   "effect": "A short burst of the old reply after the clear.",
+   "why_not_counted": "The trigger is scripted.",
+   "limits": ""
+  },
+  {
+   "id": "repeated-tool-effect",
+   "title": "A tool decision repeated after a lost session runs again",
+   "stage": "challenge",
+   "counted": false,
+   "repair": null,
+   "patterns": [
+    {
+     "rule": "I4-local"
+    }
+   ],
+   "mechanism": "There is no record of decisions already carried out.",
+   "where": [
+    "app/realtime/pipeline.py:284"
+   ],
+   "basis": "The repeated decision is scripted.",
+   "effect": "",
+   "why_not_counted": "The trigger is scripted.",
+   "limits": ""
+  },
+  {
+   "id": "consequence-of-a-dead-socket",
+   "title": "Follow-on effects of a dead registered socket",
+   "stage": "modelled",
+   "counted": false,
+   "repair": "P2",
+   "patterns": [
+    {
+     "rule": "L3-recover",
+     "trigger": "dead-socket"
+    },
+    {
+     "rule": "R3-clear",
+     "clause": "rejected-send",
+     "role": "dead-handler"
+    }
+   ],
+   "mechanism": "Sends go to a socket nobody reads.",
+   "where": [
+    "app/realtime/pipeline.py:315-324"
+   ],
+   "basis": "",
+   "effect": "",
+   "why_not_counted": "Always accompanied by its cause, which is counted or classified on its own.",
+   "limits": ""
+  },
+  {
+   "id": "consequence-of-staged-audio",
+   "title": "Old audio starts while a participant is talking",
+   "stage": "modelled",
+   "counted": false,
+   "repair": "P1",
+   "patterns": [
+    {
+     "rule": "R3-hold",
+     "trigger": "signal-ignored"
+    }
+   ],
+   "mechanism": "The surviving tail is sent under new speech.",
+   "where": [
+    "app/realtime/pipeline.py:315-316"
+   ],
+   "basis": "",
+   "effect": "",
+   "why_not_counted": "A consequence of staged audio surviving a gap.",
+   "limits": ""
+  },
+  {
+   "id": "scripted-conditions",
+   "title": "Delays and losses that the script itself caused",
+   "stage": "simulator",
+   "counted": false,
+   "repair": null,
+   "patterns": [
+    {
+     "rule": "R3-hold",
+     "trigger": "no-signal"
+    },
+    {
+     "rule": "R3-yield",
+     "category": [
+      "script",
+      "transport"
+     ]
+    },
+    {
+     "rule": "R3-clear",
+     "category": "transport"
+    },
+    {
+     "rule": "L3-recover",
+     "category": [
+      "script",
+      "transport"
+     ]
+    }
+   ],
+   "mechanism": "Slow recognition, slow links and dropped messages are part of the scripted environment.",
+   "where": [],
+   "basis": "",
+   "effect": "",
+   "why_not_counted": "Not something the bridge could have prevented.",
+   "limits": ""
+  }
+ ]
+}

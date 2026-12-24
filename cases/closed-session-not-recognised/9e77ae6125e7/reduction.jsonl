@@ -1,0 +1,36 @@
+{"case_id": "057b25f9449be96a1cb194d1", "events": 97, "step": 1, "what": "removed turns and faults"}
+{"case_id": "95dad852b902f78b7f08190f", "events": 96, "step": 2, "what": "removed turns and faults"}
+{"case_id": "cdf00173678eae1e6cea134b", "events": 93, "step": 3, "what": "removed parts of a turn"}
+{"case_id": "f9b3ee5a251bd5bd1dea170a", "events": 92, "step": 4, "what": "removed parts of a turn"}
+{"case_id": "730c36838cd31827065ccd2f", "events": 70, "step": 5, "what": "removed single events"}
+{"case_id": "cae7a4fc76b2fd402aca455c", "events": 49, "step": 6, "what": "removed single events"}
+{"case_id": "f17167b90388cb3c0cc6a614", "events": 38, "step": 7, "what": "removed single events"}
+{"case_id": "21d85129183aa631b8b00605", "events": 27, "step": 8, "what": "removed single events"}
+{"case_id": "73aac51f4d3686f1bff69ed9", "events": 22, "step": 9, "what": "removed single events"}
+{"case_id": "4f42dcdf3473adb8887ca941", "events": 17, "step": 10, "what": "removed single events"}
+{"case_id": "45fcbf697298b9be135b8cf6", "events": 14, "step": 11, "what": "removed single events"}
+{"case_id": "d900b3dc484ab0efc57bba6a", "events": 13, "step": 12, "what": "removed single events"}
+{"case_id": "29ae727e630b62880cddd01c", "events": 11, "step": 13, "what": "removed single events"}
+{"case_id": "05a562fbb2de4c7e241e5da5", "events": 10, "step": 14, "what": "removed single events"}
+{"case_id": "002c93dde715800c4f8c4a89", "events": 9, "step": 15, "what": "bypassed X.0"}
+{"case_id": "58756d1c69dc9d2f05cacd4e", "events": 9, "step": 16, "what": "pace_ms back to default"}
+{"case_id": "c91ab1a2f37cd1c1d530a422", "events": 9, "step": 17, "what": "first legal order at every tie"}
+{"case_id": "65e7fd772b4547934432bf87", "events": 9, "step": 18, "what": "smaller start in open.a1"}
+{"case_id": "be8ac0832c1d636d17b0a891", "events": 9, "step": 19, "what": "smaller start in admit"}
+{"case_id": "8763c3a5cec695d9d05b2aab", "events": 9, "step": 20, "what": "smaller wait in lost"}
+{"case_id": "78c3a6681f6c41f9866bf6da", "events": 9, "step": 21, "what": "smaller start in lost"}
+{"case_id": "568722d98a86ee1cfef1c2fe", "events": 9, "step": 22, "what": "smaller wait in u1.begin"}
+{"case_id": "3f5d4f739cc9b668f7f32253", "events": 9, "step": 23, "what": "smaller start in u1.begin"}
+{"case_id": "d82240218819c0ad2b7a7340", "events": 9, "step": 24, "what": "smaller wait in u1.22"}
+{"case_id": "8868eef24648f870d401f171", "events": 9, "step": 25, "what": "smaller samples in u1.22"}
+{"case_id": "2f94ac982aab292a24aa808b", "events": 9, "step": 26, "what": "smaller wait in u1.23"}
+{"case_id": "e6482007e7d1d0da3b23fdca", "events": 9, "step": 27, "what": "smaller samples in u1.23"}
+{"case_id": "6dec0498411ba42fead87498", "events": 9, "step": 28, "what": "smaller samples in u1.22"}
+{"case_id": "46dd208928c1da953bb48d29", "events": 9, "step": 29, "what": "smaller samples in u1.23"}
+{"case_id": "e464f33cb163fe0ce496103e", "events": 9, "step": 30, "what": "smaller samples in u1.22"}
+{"case_id": "a35a561dbe699b7c26f4c9b8", "events": 9, "step": 31, "what": "smaller samples in u1.23"}
+{"case_id": "62d9e6e1bb359576278c9bc3", "events": 9, "step": 32, "what": "smaller samples in u1.22"}
+{"case_id": "1ed48282604542fd30d54c54", "events": 9, "step": 33, "what": "smaller samples in u1.23"}
+{"case_id": "062989a4c05ceb0c549becfb", "events": 9, "step": 34, "what": "smaller samples in u1.22"}
+{"case_id": "7a535c41aebf2b22a9e6ffb4", "events": 9, "step": 35, "what": "smaller samples in u1.23"}
+{"report": {"cold_confirmations": {"minimal": 3, "original": 3}, "cpu_seconds": 0.78, "minimal_events": 9, "one_minimal": true, "original_events": 139, "removable_left": 2, "signature": "L3-listen@1|speech-lost|hang-up-not-recognised-away|session|received|bridge|", "stopped_early": false, "tests": 64, "unresolved_deletions": [], "unresolved_tests": 0}}
