@@ -10,10 +10,13 @@ that need the real code are ``pytest`` and ``agentsim regress``.
 from __future__ import annotations
 
 import argparse
+import hashlib
+import json
 import re
 import subprocess
 import sys
 import tempfile
+import zipfile
 from collections.abc import Callable, Iterator
 from pathlib import Path
 
@@ -144,18 +147,39 @@ def report_tables(write: bool = False) -> Problems:
         yield "docs/report.md has no generated tables"
 
 
+def meaning(root: Path) -> dict[str, object]:
+    """The demo's files without what depends on the machine: compressed bytes, their length and digest."""
+    out: dict[str, object] = {}
+    for path in (p for p in root.rglob("*") if p.is_file()):
+        name = path.relative_to(root).as_posix()
+        if path.suffix == ".zip":
+            with zipfile.ZipFile(path) as archive:
+                out[name] = [(n, archive.read(n)) for n in archive.namelist()]
+        elif name == "index.json":
+            index = json.loads(path.read_text(encoding="utf-8"))
+            for case in index["cases"]:
+                del case["zip_bytes"], case["zip_sha256"]
+            out[name] = index
+        else:
+            out[name] = path.read_bytes()
+    return out
+
+
 def demo_data() -> Problems:
+    have_root = ROOT / "demo" / "data"
     with tempfile.TemporaryDirectory() as scratch:
         out = Path(scratch) / "data"
         export_demo(Paths.discover(), ROOT / "cases" / "index.json", out)
-        want = {p.relative_to(out).as_posix(): p.read_bytes() for p in out.rglob("*") if p.is_file()}
-    have_root = ROOT / "demo" / "data"
-    have = {p.relative_to(have_root).as_posix(): p.read_bytes() for p in have_root.rglob("*") if p.is_file()}
+        want, have = meaning(out), meaning(have_root)
     for name in sorted(set(want) ^ set(have)):
         yield f"demo/data/{name} is missing or extra; run scripts/export_demo.py"
     for name in sorted(set(want) & set(have)):
         if want[name] != have[name]:
             yield f"demo/data/{name} is out of date; run scripts/export_demo.py"
+    for case in json.loads((have_root / "index.json").read_text(encoding="utf-8"))["cases"]:
+        data = (have_root / "cases" / f"{case['id']}.zip").read_bytes()
+        if (len(data), hashlib.sha256(data).hexdigest()) != (case["zip_bytes"], case["zip_sha256"]):
+            yield f"demo/data/cases/{case['id']}.zip differs from its digest in index.json"
 
 
 def links() -> Problems:
