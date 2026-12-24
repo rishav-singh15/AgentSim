@@ -1,5 +1,7 @@
 # AgentSim
 
+**[Open the live demo](https://agentsim-rishav.streamlit.app)**
+
 **Someone cuts in while a voice agent is talking. What keeps playing?**
 
 AgentSim answers that for the public [MeetStream bridge](https://github.com/meetstream-ai/meetstream-agent), the program that connects a meeting bot to a realtime speech model. It runs the bridge's real code offline, on a clock that only moves when told to, while a script plays the meeting and the model. It decides when every event happens, accounts for every audio sample, checks 18 rules, and repeats any run exactly.

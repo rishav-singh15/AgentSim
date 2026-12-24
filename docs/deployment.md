@@ -1,6 +1,6 @@
 # Running, publishing and deploying
 
-**Status: tested locally, not deployed.** Publishing needs a public repository and a Streamlit Community Cloud account, and both decisions belong to the project's owner. There is no public address yet.
+**Status: deployed** at https://agentsim-rishav.streamlit.app.
 
 ## Locally
 

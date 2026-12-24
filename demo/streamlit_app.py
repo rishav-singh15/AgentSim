@@ -22,7 +22,7 @@ PAGES = ("Cutting in", "What went wrong", "A planted fault", "Which search finds
 
 st.set_page_config(page_title="AgentSim: what keeps playing?", page_icon="◐", layout="wide")
 st.html(
-    "<style>.block-container{max-width:1200px;padding-top:1.8rem;font-variant-numeric:tabular-nums}"
+    "<style>.block-container{max-width:1200px;padding-top:4.5rem;font-variant-numeric:tabular-nums}"
     " .stApp h1{font-size:2.1rem;padding:.2rem 0} .stApp h4{padding:.2rem 0}</style>"
 )
 
